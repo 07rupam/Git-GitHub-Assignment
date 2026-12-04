@@ -9,8 +9,8 @@ permissions:
 
 jobs:
   claim:
-    # Only plain issues (not PRs) whose comment is exactly "/claim"
-    if: ${{ !github.event.issue.pull_request && github.event.comment.body == '/claim' }}
+    # Only plain issues (not PRs); exact "/claim" is re-checked after trimming in the script
+    if: ${{ !github.event.issue.pull_request && contains(github.event.comment.body, '/claim') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@v7
@@ -18,6 +18,7 @@ jobs:
           script: |
             const issue = context.payload.issue;
             const commenter = context.payload.comment.user.login;
+            if (context.payload.comment.body.trim().toLowerCase() !== '/claim') return;
             // Issue body carries a hidden marker: <!-- student: username -->
             const m = (issue.body || '').match(/<!--\s*student:\s*([A-Za-z0-9-]+)\s*-->/);
             const reply = (body) => github.rest.issues.createComment({
