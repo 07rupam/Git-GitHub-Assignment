@@ -1,0 +1,26 @@
+name: Check PR
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Run task check
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        # The checker comes from main, so a PR cannot weaken its own check
+        run: |
+          git show "$BASE:scripts/check-pr.sh" > "$RUNNER_TEMP/check-pr.sh"
+          bash "$RUNNER_TEMP/check-pr.sh" "$BASE" "$HEAD" "$AUTHOR"

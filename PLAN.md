@@ -1,0 +1,141 @@
+# PLAN — Student PR Assignment Repo
+
+Repo: https://github.com/xDarkPhoneix/PR-ASSIGNMENT (public)
+Flow charts: [docs/WORKFLOW.md](docs/WORKFLOW.md)
+
+## 1. Goal
+
+About 180 students practise real GitHub contribution: claim an issue, fork, branch, fix, open a PR, pass CI, get merged.
+Each student gets **4 issues of their own**, randomly assigned, with no merge conflicts between students.
+
+## 2. Decisions already made
+
+| Topic | Decision |
+|---|---|
+| Languages | Mixed: JavaScript, C++, HTML |
+| Bugs | One isolated bug per student (own file) |
+| Names | Each student creates `students/<github-username>.md` |
+| Assignment | Random, done by script; student confirms by commenting `/claim` |
+| Identity | GitHub username from the roster links student ↔ issues ↔ PRs |
+| Revert task | **Hard variant**: revert causes a conflict the student must resolve |
+| Cherry-pick task | Pick 2 of 3 commits with `git cherry-pick -x` |
+| GitHub setup | Done by script with `gh` (confirm before each push) |
+
+## 3. Status
+
+| Item | State |
+|---|---|
+| Repo re-created (old one deleted) | ✅ Done |
+| `/claim` workflow | ✅ Done |
+| All four tasks: scripts, CI, docs (sections 4–5) | ✅ Built, tested locally end to end |
+| Revert keeps `This reverts commit <sha>` after conflict | ✅ Verified |
+| Cherry-pick A + C without B applies cleanly | ✅ Verified |
+| Pilot: owner seeded for all 4 tasks, **1 issue created (Task 2)** | ⏳ Owner to claim and solve |
+| Remaining pilot issues | `TASKS="name revert cherry" scripts/create-issues.sh` |
+| Bug templates | 6 of the planned 30 (add `t_*` functions in `generate-bugs.sh`) |
+
+## 4. The four tasks
+
+Every task follows the same loop: `/claim` → fork → branch → do the task → PR with `Closes #N` → CI passes → reviewer merges → issue closes.
+
+### Task 1 — Add your name
+- **Student does:** creates `students/<username>.md` with name and roll number.
+- **CI checks:** the filename matches the PR author's username.
+
+### Task 2 — Fix your bug
+- **Setup:** about 30 bug templates × 6 variants = 180 files, split across `src/js`, `src/cpp`, `src/html`. Each student gets one file.
+- **Student does:** fixes the bug, runs that file's test locally.
+- **CI checks:** runs only the test for the file the PR changed.
+  - JS: Node's built-in test runner (no installs).
+  - C++: `g++` + `assert()`.
+  - HTML: small Node script with text checks.
+
+### Task 3 — Revert a bad commit (with conflict)
+- **Setup:** per student, three commits on `main`, all on `exercises/revert/<username>.txt`:
+
+  | Commit | File content |
+  |---|---|
+  | 1 good | `Hello, I am <username>` |
+  | 2 **bad** | `Hello, I am BROKEN!!!` |
+  | 3 later edit | `Hello, I am BROKEN!!! (edited)` |
+
+- **Student does:** `git revert <sha of commit 2>`, hits a conflict, resolves it, runs `git revert --continue`.
+- **Expected result:** `Hello, I am <username> (edited)` — the bad change is gone, the later edit is kept.
+- **CI checks:**
+  1. A commit in the PR contains `This reverts commit <sha>`.
+  2. The file is exactly the expected line.
+  3. No conflict markers (`<<<<<<<`) remain.
+- The issue states the bad SHA and the expected final line, so grading is unambiguous.
+
+### Task 4 — Cherry-pick
+- **Setup:** per student, a branch `cherry/<username>` with three commits on `exercises/cherry/<username>.js`:
+  - **A** add helper — pick
+  - **B** WIP debug logs — do not pick
+  - **C** fix greeting text — pick
+- **Student does:** fetches the branch from `upstream`, then `git cherry-pick -x A C` onto a branch from `main`.
+- **CI checks:** commit messages contain `cherry picked from commit A` and `...C`, not `...B`, and no debug code is in the file.
+
+## 5. Files to build
+
+```
+README.md                          what the repo is, rules
+CONTRIBUTING.md                    exact commands for all 4 tasks + how to /claim
+.github/PULL_REQUEST_TEMPLATE.md   Closes #N, name, roll no, what changed
+.github/workflows/claim.yml        ✅ exists
+.github/workflows/ci.yml           picks the check based on changed files
+scripts/check-pr.sh                the four checks (name, bug, revert, cherry)
+scripts/generate-bugs.sh           30 templates → 180 bug files + tests
+scripts/seed-revert.sh             3 commits per student → answers.csv
+scripts/seed-cherry.sh             cherry/<username> branches → answers.csv
+scripts/create-issues.sh           shuffle roster, create 4 issues per student
+scripts/progress.sh                progress.csv for grading
+students/README.md                 name file format
+src/{js,cpp,html}/  tests/{js,cpp,html}/
+exercises/revert/   exercises/cherry/
+```
+
+## 6. Order of work
+
+1. **Finish the `/claim` test** — Chirag re-comments on #3; Kritika comments `/claim` on #1 to test the rejection.
+2. **Build the pilot for the 3 test users** — all four tasks, CI, and the seed scripts, with a 3-row roster.
+3. **Run the pilot** — each test user completes all 4 tasks; fix whatever breaks.
+4. **Collect the real roster** — Google Form: roll no, name, GitHub **profile URL** (fewer typos than a typed username). Export to `roster.csv`.
+5. **Clean up the pilot** — close the test issues, remove test files.
+6. **Scale to 180** — run in this order (issues need the SHAs from the seed scripts):
+   1. `generate-bugs.sh`
+   2. `seed-revert.sh`
+   3. `seed-cherry.sh`
+   4. `create-issues.sh` (720 issues, about an hour because of rate limits)
+7. **GitHub settings**
+   - Branch protection on `main`: PR required, CI must pass, 1 approval, no force push.
+   - Actions: fork PRs need approval only for accounts new to GitHub.
+8. **Onboard students** — share the repo link and `CONTRIBUTING.md`.
+9. **Track** — run `progress.sh` whenever a grading snapshot is needed.
+
+## 7. Tracking
+
+`progress.sh` writes one row per student:
+
+```
+roll_no,name,username,name,bug,revert,cherry
+23CS001,Asha,asha-v,MERGED,PR_OPEN,CLAIMED,NOT_CLAIMED
+```
+
+Status per task: `NOT_CLAIMED` → `CLAIMED` → `PR_OPEN` → `CI_PASS` → `MERGED`.
+
+## 8. Open questions
+
+1. **Who reviews about 720 PRs?** TAs added as collaborators, or CI passing + spot checks?
+2. **Roster:** when will the CSV be ready? The pilot does not need it.
+3. **Revert task:** hard variant only (assumed), or a simple revert issue as well (5 issues per student)?
+4. **Deadlines:** one deadline for all tasks, or one per task?
+
+## 9. Known risks
+
+- **Revert check not yet proven.** A scratch test confirmed the conflict happens, but did not confirm that the commit message still contains `This reverts commit <sha>` after resolving. Must be verified in the pilot before the CI check relies on it.
+- **Cherry-pick C without B** must apply cleanly; verify in the pilot.
+- **Username typos in the roster** break `/claim` and all CI checks for that student.
+- **Students rebasing or squashing** can remove the revert / cherry-pick message lines CI looks for; `CONTRIBUTING.md` must say not to squash.
+- **HTML checks are text checks**, not a real validator; review is the real check there.
+- **History clutter:** 540 seed commits on `main` and 180 `cherry/*` branches. Harmless, but permanent.
+- **Seeding pushes directly to `main`**, so it must happen before branch protection is switched on.
