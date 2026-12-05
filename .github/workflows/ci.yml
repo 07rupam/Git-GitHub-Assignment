@@ -3,6 +3,7 @@ name: Check PR
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, edited]
 
 permissions:
   contents: read
@@ -15,6 +16,12 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
+      - name: PR description links an issue
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          grep -Eiq '(close[sd]?|fix(e[sd])?|resolve[sd]?) #[0-9]+' <<<"$BODY" \
+            || { echo "❌ The PR description must contain 'Closes #<your issue number>', e.g. Closes #12"; exit 1; }
       - name: Run task check
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
