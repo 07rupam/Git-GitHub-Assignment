@@ -55,7 +55,8 @@ Your issue names your file (`src/js/<you>.js`, `src/cpp/<you>.cpp` or `src/html/
 ```bash
 git switch -c fix-bug
 # edit ONLY your src file, then run the test from the issue until it passes:
-node --test tests/js/<you>.test.js                                  # JS or HTML
+node --test tests/js/<you>.test.js                                  # JS
+node --test tests/html/<you>.test.js                                # HTML
 g++ -std=c++17 -o test tests/cpp/<you>.test.cpp && ./test           # C++
 git commit -am "Fix bug in <file>"
 ```
@@ -91,4 +92,8 @@ git cherry-pick -x <sha-A> <sha-C>          # NOT B. The -x is required.
 
 ## If you are the repo owner
 
-You cannot fork your own repo. Skip the fork, clone this repo directly and push your branch to `origin`.
+You cannot fork your own repo. Skip the fork and use this repo as both `origin` and `upstream`, so every command above works:
+
+```bash
+git remote add upstream https://github.com/xDarkPhoneix/PR-ASSIGNMENT.git
+```
