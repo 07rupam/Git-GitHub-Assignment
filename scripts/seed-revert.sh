@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Adds 3 commits per student on the current branch (main) and records the bad SHA.
 # Run BEFORE branch protection is on; push afterwards with: git push origin main
-# usage: scripts/seed-revert.sh [roster.csv]
+# usage: scripts/seed-revert.sh [slots.csv]
 set -euo pipefail
 cd "$(dirname "$0")/.."
-roster=${1:-roster.csv}
+roster=${1:-slots.csv}
 out=answers/revert.csv
 [ -f "$out" ] || echo "username,bad_sha" > "$out"
 

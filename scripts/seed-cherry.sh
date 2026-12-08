@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Per student: base file on main + branch cherry/<user> with commits A (pick), B (skip), C (pick).
 # Push afterwards with: git push origin main 'refs/heads/cherry/*'
-# usage: scripts/seed-cherry.sh [roster.csv]
+# usage: scripts/seed-cherry.sh [slots.csv]
 set -euo pipefail
 cd "$(dirname "$0")/.."
-roster=${1:-roster.csv}
+roster=${1:-slots.csv}
 out=answers/cherry.csv
 [ -f "$out" ] || echo "username,a_sha,b_sha,c_sha" > "$out"
 main=$(git branch --show-current)

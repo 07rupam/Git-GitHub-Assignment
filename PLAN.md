@@ -6,21 +6,22 @@ Flow charts: [docs/WORKFLOW.md](docs/WORKFLOW.md)
 ## 1. Goal
 
 About 180 students practise real GitHub contribution: claim an issue, fork, branch, fix, open a PR, pass CI, get merged.
-Each student gets **2 issues of their own** (5 tasks between them), randomly assigned, with no merge conflicts between students.
+Issues are an **open pool of 190 slots** (180 students + 10 spare). Any student claims one free slot, which is 2 issues (5 tasks between them), with no merge conflicts between students and no roster needed.
 
 ## 2. Decisions already made
 
 | Topic | Decision |
 |---|---|
 | Languages | Mixed: JavaScript, C++, HTML |
-| Bugs | One isolated bug per student (own file) |
+| Bugs | One isolated bug per slot (own file) |
 | Names | Each student creates `students/<github-username>.md` |
-| Assignment | Random, done by script; student confirms by commenting `/claim` |
-| Identity | GitHub username from the roster links student ↔ issues ↔ PRs |
+| Assignment | Open pool, first come first served: `/claim` on any free Part 1 issue. One slot per student |
+| Identity | The slot's Part 1 issue assignee links student ↔ slot. CI looks it up from the PR author. No roster |
+| Slots | `s001` to `s190`, each with its own bug file, revert exercise, cherry branch and class page line |
+| Issues | 2 per slot, 380 in total. Part 1 = Tasks 1, 2, 3; Part 2 = Tasks 4, 5. One PR per issue, and CI passes only when the PR finishes every task of one part |
 | Revert task | **Hard variant**: revert causes a conflict the student must resolve |
 | Cherry-pick task | Pick 2 of 3 commits with `git cherry-pick -x` |
-| Issues | 2 per student, 360 in total. Part 1 = Tasks 1, 2, 3; Part 2 = Tasks 4, 5. One PR per issue, and CI passes only when the PR finishes every task of one part |
-| Class page task | One shared `site/index.html`, one line per student; served live from a VM that pulls `main` every minute |
+| Class page task | One shared `site/index.html`, one line per slot; served live from a VM that pulls `main` every minute |
 | GitHub setup | Done by script with `gh` (confirm before each push) |
 
 ## 3. Status
@@ -28,81 +29,80 @@ Each student gets **2 issues of their own** (5 tasks between them), randomly ass
 | Item | State |
 |---|---|
 | Repo re-created (old one deleted) | ✅ Done |
-| `/claim` workflow | ✅ Done |
-| All four tasks: scripts, CI, docs (sections 4 and 5) | ✅ Built, tested locally end to end |
+| Open-pool `/claim` workflow | ✅ Built, logic tested with a mocked GitHub API |
+| All five tasks: scripts, CI, docs | ✅ Built, tested locally end to end with 3 slots |
 | Revert keeps `This reverts commit <sha>` after conflict | ✅ Verified |
 | Cherry-pick A + C without B applies cleanly | ✅ Verified |
-| Pilot: owner seeded for all 4 tasks, **1 issue created (Task 2)** | ⏳ Owner to claim and solve |
-| Remaining pilot issues | `TASKS="name revert cherry" scripts/create-issues.sh` |
-| Task 5: seed script, CI check, docs | ✅ Built, tested locally (see section 4) |
+| Pilot issues from the per-student design (#1, #3, #4, #5) | ⏳ Close them; they use the old format |
+| Seeding 190 slots + creating 380 issues | ⏳ Not run yet |
 | VM for the live page | ⏳ Not set up yet |
-| Bug templates | 6 of the planned 30 (add `t_*` functions in `generate-bugs.sh`) |
+| Bug templates | 6 templates × 6 variants = 36 different bugs, so each repeats about 5 times across 190 slots. Add `t_*` functions in `generate-bugs.sh` for more |
 
 ## 4. The five tasks
 
-Every part follows the same loop: `/claim` → fork → branch → do all the part's tasks → PR with `Closes #N` → CI passes → reviewer merges → issue closes. Part 2 starts after Part 1 is merged, because Task 5 reads the roll number from the Task 1 file.
+A student claims a free Part 1 issue, which gives them slot `sNNN`. Every part follows the same loop: fork → branch → do all the part's tasks → PR with `Closes #N` → CI passes → reviewer merges → issue closes. Part 2 starts after Part 1 is merged, because Task 5 reads the name and roll number from the Task 1 file.
 
 ### Task 1: add your name
 - **Student does:** creates `students/<username>.md` with name and roll number.
-- **CI checks:** the filename matches the PR author's username.
+- **CI checks:** the filename matches the PR author's username, and both lines are present.
 
-### Task 2: fix your bug
-- **Setup:** about 30 bug templates × 6 variants = 180 files, split across `src/js`, `src/cpp`, `src/html`. Each student gets one file.
+### Task 2: fix a bug
+- **Setup:** one bug file per slot, split across `src/js`, `src/cpp`, `src/html`, named `<slot>.*`.
 - **Student does:** fixes the bug, runs that file's test locally.
-- **CI checks:** runs only the test for the file the PR changed.
+- **CI checks:** runs only the test for the slot's file.
   - JS: Node's built-in test runner (no installs).
   - C++: `g++` + `assert()`.
   - HTML: small Node script with text checks.
 
 ### Task 3: revert a bad commit (with conflict)
-- **Setup:** per student, three commits on `main`, all on `exercises/revert/<username>.txt`:
+- **Setup:** per slot, three commits on `main`, all on `exercises/revert/<slot>.txt`:
 
   | Commit | File content |
   |---|---|
-  | 1 good | `Hello, I am <username>` |
+  | 1 good | `Hello, I am <slot>` |
   | 2 **bad** | `Hello, I am BROKEN!!!` |
   | 3 later edit | `Hello, I am BROKEN!!! (edited)` |
 
 - **Student does:** `git revert <sha of commit 2>`, hits a conflict, resolves it, runs `git revert --continue`.
-- **Expected result:** `Hello, I am <username> (edited)`. The bad change is gone and the later edit stays.
+- **Expected result:** `Hello, I am <slot> (edited)`. The bad change is gone and the later edit stays.
 - **CI checks:**
   1. A commit in the PR contains `This reverts commit <sha>`.
   2. The file is exactly the expected line.
-  3. No conflict markers (`<<<<<<<`) remain.
 - The issue states the bad SHA and the expected final line, so grading is unambiguous.
 
 ### Task 4: cherry-pick
-- **Setup:** per student, a branch `cherry/<username>` with three commits on `exercises/cherry/<username>.js`:
+- **Setup:** per slot, a branch `cherry/<slot>` with three commits on `exercises/cherry/<slot>.js`:
   - **A** add helper: pick
   - **B** WIP debug logs: do not pick
   - **C** fix greeting text: pick
-- **Student does:** fetches the branch from `upstream`, then `git cherry-pick -x A C` onto a branch from `main`.
+- **Student does:** fetches the branch from `upstream`, then `git cherry-pick -x A C` onto their `part-2` branch.
 - **CI checks:** commit messages contain `cherry picked from commit A` and `...C`, not `...B`, and no debug code is in the file.
 
-### Task 5: add your roll number to the class page
-- **Setup:** `seed-site.sh` builds `site/index.html` from the roster: one `<li id="<username>">Name</li>` per student, sorted by username, with a blank line between entries. Git reports a conflict when two PRs edit directly adjacent lines; one unchanged line between them lets every PR merge cleanly (tested).
-- **Student does:** finds their line among about 180 and changes it to `<li id="<username>">Name, ROLL_NO</li>`.
+### Task 5: add yourself to the class page
+- **Setup:** `seed-site.sh` builds `site/index.html` with one empty `<li id="<slot>"></li>` per slot, with a blank line between entries. Git reports a conflict when two PRs edit directly adjacent lines; one unchanged line between them lets every PR merge cleanly (tested). Empty lines are hidden on the page.
+- **Student does:** finds their slot's line and changes it to `<li id="<slot>">Name, ROLL_NO</li>`.
 - **CI checks:**
   1. Every line except the student's own is the same as on `main`.
-  2. Their line is exactly the seeded line plus `, <roll no>`, where the roll number comes from their merged `students/<username>.md` (so Task 1 must be merged first).
-  3. The roll number is only letters, digits, `/`, `_` or `-`, so nothing else can reach the live page.
+  2. Their line has exactly the Name and Roll No from their merged `students/<username>.md` (so Part 1 must be merged first).
+  3. The name has no `<`, `>`, `&` or `"`, and the roll number is only letters, digits, `/`, `_` or `-`, so no HTML can reach the live page.
 - **Going live:** the VM keeps a clone of the repo and runs `git pull --ff-only` from cron every minute. nginx serves only the `site/` folder.
 
-## 5. Files to build
+## 5. Files
 
 ```
 README.md                          what the repo is, rules
-CONTRIBUTING.md                    exact commands for all 4 tasks + how to /claim
+CONTRIBUTING.md                    how to claim a slot + exact commands for all 5 tasks
 .github/PULL_REQUEST_TEMPLATE.md   Closes #N, name, roll no, what changed
-.github/workflows/claim.yml        ✅ exists
-.github/workflows/ci.yml           picks the check based on changed files
+.github/workflows/claim.yml        open-pool /claim: one slot per student, Part 2 only for the Part 1 holder
+.github/workflows/ci.yml           finds the author's slot, then runs check-pr.sh from main
 scripts/check-pr.sh                one check per task, then "is this exactly Part 1 or Part 2?"
-scripts/generate-bugs.sh           30 templates → 180 bug files + tests
-scripts/seed-revert.sh             3 commits per student → answers.csv
-scripts/seed-cherry.sh             cherry/<username> branches → answers.csv
-scripts/seed-site.sh               site/index.html, one line per student
-scripts/create-issues.sh           shuffle roster, create 2 issues per student
+scripts/generate-bugs.sh           templates → one bug file + test per slot
+scripts/seed-revert.sh             3 commits per slot → answers/revert.csv
+scripts/seed-cherry.sh             cherry/<slot> branches → answers/cherry.csv
+scripts/seed-site.sh               site/index.html, one line per slot
+scripts/create-issues.sh           Part 2 + Part 1 issue per slot → answers/issues.csv
 scripts/progress.sh                progress.csv for grading
+slots.csv                          s001 to s190, the input to every seed script
 students/README.md                 name file format
 src/{js,cpp,html}/  tests/{js,cpp,html}/
 exercises/revert/   exercises/cherry/
@@ -111,31 +111,30 @@ site/index.html                    the live class page
 
 ## 6. Order of work
 
-1. **Finish the `/claim` test**: Chirag re-comments on #3; Kritika comments `/claim` on #1 to test the rejection.
-2. **Build the pilot for the 3 test users**: all four tasks, CI, and the seed scripts, with a 3-row roster.
-3. **Run the pilot**: each test user completes all 4 tasks; fix whatever breaks.
-4. **Collect the real roster** with a Google Form: roll no, name, GitHub **profile URL** (fewer typos than a typed username). Export to `roster.csv`.
-5. **Clean up the pilot**: close the test issues, remove test files.
-6. **Scale to 180**: run in this order (issues need the SHAs from the seed scripts):
-   1. `generate-bugs.sh`
+1. **Clean up the pilot**: close the old per-student issues (#1, #3, #4, #5).
+2. **Merge this branch into `main`**, so CI and `/claim` use the slot design.
+3. **Seed 190 slots** in this order, on `main`, then push (issues need the SHAs from the seed scripts):
+   1. `generate-bugs.sh`, then commit `src/` and `tests/`
    2. `seed-revert.sh`
    3. `seed-cherry.sh`
    4. `seed-site.sh`
-   5. `create-issues.sh` (360 issues, about 30 minutes because of rate limits)
-7. **GitHub settings**
+   5. `git push origin main 'refs/heads/cherry/*'`
+4. **Create the issues**: `create-issues.sh` (380 issues, about 32 minutes because of rate limits). Commit `answers/issues.csv` afterwards.
+5. **GitHub settings**
    - Branch protection on `main`: PR required, CI must pass, 1 approval, no force push.
    - Actions: fork PRs need approval only for accounts new to GitHub.
-8. **VM**: follow [docs/VM-SETUP.md](docs/VM-SETUP.md). Do this before onboarding.
-9. **Onboard students**: share the repo link and `CONTRIBUTING.md`.
-10. **Track**: run `progress.sh` whenever a grading snapshot is needed.
+6. **VM**: follow [docs/VM-SETUP.md](docs/VM-SETUP.md). Do this before onboarding.
+7. **Onboard students**: share the repo link and `CONTRIBUTING.md`.
+8. **Track**: run `progress.sh` whenever a grading snapshot is needed.
 
 ## 7. Tracking
 
-`progress.sh` writes one row per student:
+`progress.sh` writes one row per slot:
 
 ```
-roll_no,name,username,part1,part2
-23CS001,Asha,asha-v,MERGED,PR_OPEN
+slot,username,roll_no,name,part1,part2
+s042,asha-v,23CS001,"Asha Verma",MERGED,PR_OPEN
+s043,,,"",NOT_CLAIMED,NOT_CLAIMED
 ```
 
 Status per part: `NOT_CLAIMED` → `CLAIMED` → `PR_OPEN` → `CI_PASS` → `MERGED`.
@@ -143,18 +142,16 @@ Status per part: `NOT_CLAIMED` → `CLAIMED` → `PR_OPEN` → `CI_PASS` → `ME
 ## 8. Open questions
 
 1. **Who reviews about 360 PRs?** TAs added as collaborators, or CI passing + spot checks?
-2. **Roster:** when will the CSV be ready? The pilot does not need it.
-3. **Revert task:** hard variant only (assumed), or a simple revert task as well?
-4. **Deadlines:** one deadline for all tasks, or one per task?
+2. **Revert task:** hard variant only (assumed), or a simple revert task as well?
+3. **Deadlines:** one deadline for all tasks, or one per task?
 
 ## 9. Known risks
 
-- **Revert check not yet proven.** A scratch test confirmed the conflict happens, but did not confirm that the commit message still contains `This reverts commit <sha>` after resolving. Must be verified in the pilot before the CI check relies on it.
-- **Cherry-pick C without B** must apply cleanly; verify in the pilot.
-- **Username typos in the roster** break `/claim` and all CI checks for that student.
-- **Students rebasing or squashing** can remove the revert / cherry-pick message lines CI looks for; `CONTRIBUTING.md` must say not to squash.
+- **Anyone with a GitHub account can claim a slot**, including people outside the class. Only the slots matter for grading, and `progress.sh` shows each holder's name and roll number, so outsiders are easy to spot. 10 spare slots cover a few of them.
+- **Two students with the same bug** (about 5 per bug) can copy each other's fix. The revert and cherry-pick exercises are unique per slot.
+- **Students rebasing or squashing** can remove the revert / cherry-pick message lines CI looks for; `CONTRIBUTING.md` says not to squash.
 - **HTML checks are text checks**, not a real validator; review is the real check there.
-- **History clutter:** 540 seed commits on `main` and 180 `cherry/*` branches. Harmless, but permanent.
+- **History clutter:** 570 seed commits on `main` and 190 `cherry/*` branches. Harmless, but permanent.
 - **The live page shows every student's name and roll number publicly.** Check that students are fine with that, or put the VM behind a login.
 - **The VM must serve only `site/`.** Serving the repo root would expose `.git` and `answers/`.
 - **Seeding pushes directly to `main`**, so it must happen before branch protection is switched on.

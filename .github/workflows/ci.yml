@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  issues: read # to find the slot the PR author claimed
 
 jobs:
   check:
@@ -22,6 +23,15 @@ jobs:
         run: |
           grep -Eiq '(close[sd]?|fix(e[sd])?|resolve[sd]?) #[0-9]+' <<<"$BODY" \
             || { echo "❌ The PR description must contain 'Closes #<your issue number>', e.g. Closes #12"; exit 1; }
+      - name: Find the author's slot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        # The slot is the sNNN in the title of the Part 1 issue assigned to the author
+        run: |
+          slot=$(gh issue list -R "$GITHUB_REPOSITORY" --assignee "$AUTHOR" --label part1 --state all --json title -q '.[].title' \
+            | grep -o '(s[0-9][0-9][0-9])' | tr -d '()' | head -1 || true)
+          echo "SLOT=$slot" >> "$GITHUB_ENV"
       - name: Run task check
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
@@ -30,4 +40,4 @@ jobs:
         # The checker comes from main, so a PR cannot weaken its own check
         run: |
           git show "$BASE:scripts/check-pr.sh" > "$RUNNER_TEMP/check-pr.sh"
-          bash "$RUNNER_TEMP/check-pr.sh" "$BASE" "$HEAD" "$AUTHOR"
+          bash "$RUNNER_TEMP/check-pr.sh" "$BASE" "$HEAD" "$AUTHOR" "$SLOT"
