@@ -16,22 +16,44 @@ jobs:
       - uses: actions/github-script@v7
         with:
           script: |
+            // Open pool: each slot sNNN is a Part 1 issue + a Part 2 issue.
+            // Part 1 body: <!-- slot: s001 part: 1 pair: <part 2 issue number> -->
+            // Part 2 body: <!-- slot: s001 part: 2 -->
+            // First come first served, one slot per student; Part 2 only for the holder of Part 1.
             const issue = context.payload.issue;
-            const commenter = context.payload.comment.user.login;
+            const me = context.payload.comment.user.login;
             if (context.payload.comment.body.trim().toLowerCase() !== '/claim') return;
-            // Issue body carries a hidden marker: <!-- student: username -->
-            const m = (issue.body || '').match(/<!--\s*student:\s*([A-Za-z0-9-]+)\s*-->/);
-            const reply = (body) => github.rest.issues.createComment({
-              ...context.repo, issue_number: issue.number, body,
-            });
+            const repo = context.repo;
+            const reply = (body) => github.rest.issues.createComment({ ...repo, issue_number: issue.number, body });
+            const free = `https://github.com/${repo.owner}/${repo.repo}/issues?q=is%3Aopen+is%3Aissue+label%3Apart1+no%3Aassignee`;
+            const lc = (s) => s.toLowerCase();
 
-            if (!m) return reply(`❌ @${commenter} this issue is not assigned to any student.`);
-            if (m[1].toLowerCase() !== commenter.toLowerCase())
-              return reply(`❌ @${commenter} this issue belongs to another student. Find yours with \`mentions:${commenter}\` in the Issues search.`);
-            if (issue.assignees.some(a => a.login.toLowerCase() === commenter.toLowerCase()))
-              return reply(`ℹ️ @${commenter} you have already claimed this issue.`);
+            const m = (issue.body || '').match(/<!--\s*slot:\s*(s\d{3})\s+part:\s*([12])(?:\s+pair:\s*(\d+))?\s*-->/);
+            if (!m) return reply(`❌ @${me} this issue cannot be claimed.`);
+            const [, slot, part, pair] = m;
+            if (issue.assignees.some(a => lc(a.login) === lc(me))) return reply(`ℹ️ @${me} you already have this issue.`);
+            if (issue.assignees.length) return reply(`❌ @${me} slot ${slot} is taken. [Pick a free Part 1 issue](${free}).`);
 
-            await github.rest.issues.addAssignees({
-              ...context.repo, issue_number: issue.number, assignees: [commenter],
-            });
-            await reply(`✅ Assigned to @${commenter}. Good luck!`);
+            const myPart1 = await github.paginate(github.rest.issues.listForRepo,
+              { ...repo, assignee: me, labels: 'part1', state: 'all', per_page: 100 });
+
+            if (part === '2') {
+              if (!myPart1.some(i => i.title.includes(`(${slot})`)))
+                return reply(`❌ @${me} Part 2 of slot ${slot} belongs to whoever claimed its Part 1. [Claim a free Part 1 issue](${free}) first.`);
+              await github.rest.issues.addAssignees({ ...repo, issue_number: issue.number, assignees: [me] });
+              return reply(`✅ Part 2 of slot ${slot} is yours, @${me}.`);
+            }
+
+            if (myPart1.length) {
+              const held = myPart1[0].title.match(/\((s\d{3})\)/);
+              return reply(`❌ @${me} you already have slot ${held ? held[1] : '?'} (#${myPart1[0].number}). One slot per student.`);
+            }
+            await github.rest.issues.addAssignees({ ...repo, issue_number: issue.number, assignees: [me] });
+            // Two students can claim the same slot at the same moment: if so, both back off and pick again
+            const now = (await github.rest.issues.get({ ...repo, issue_number: issue.number })).data.assignees;
+            if (now.length > 1) {
+              await github.rest.issues.removeAssignees({ ...repo, issue_number: issue.number, assignees: [me] });
+              return reply(`❌ @${me} someone claimed slot ${slot} at the same moment. [Pick another free Part 1 issue](${free}).`);
+            }
+            await reply(`✅ Slot ${slot} is yours, @${me}. Your files are named \`${slot}\`.` +
+              (pair ? ` Your Part 2 is #${pair}: comment \`/claim\` there when you start it.` : ''));

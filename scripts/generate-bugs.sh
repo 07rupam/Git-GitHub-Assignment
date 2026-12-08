@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Writes one buggy file + its test per student: src/<lang>/<user>.<ext>, tests/<lang>/<user>.test.*
-# usage: scripts/generate-bugs.sh [roster.csv]
+# usage: scripts/generate-bugs.sh [slots.csv]
 # shortcut: 6 templates (2 per language) x variants, not 30; add more t_* functions to grow the pool.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-roster=${1:-roster.csv}
+roster=${1:-slots.csv}
+mkdir -p src/{js,cpp,html} tests/{js,cpp,html} # git does not keep empty folders
 
 t_js_sum() { local u=$1 v=$2 n=$((5 + v))
 cat > "src/js/$u.js" <<JS

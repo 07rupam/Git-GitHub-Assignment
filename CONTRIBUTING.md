@@ -1,11 +1,29 @@
 # How to do your tasks
 
-Replace `<you>` with your GitHub username in **lowercase** everywhere below.
+Below, replace:
+- `<you>` with your GitHub username in **lowercase**
+- `<slot>` with your slot, for example `s042`. You get it when you claim an issue.
+
+## Claim a slot
+
+Every slot is a pair of issues, done with **one PR each**:
+
+| Issue | Tasks | Branch |
+|---|---|---|
+| Part 1 | 1 add your name, 2 fix a bug, 3 revert a bad commit | `part-1` |
+| Part 2 | 4 cherry-pick, 5 add yourself to the class page | `part-2` |
+
+1. Open the [free Part 1 issues](https://github.com/xDarkPhoneix/PR-ASSIGNMENT/issues?q=is%3Aopen+is%3Aissue+label%3Apart1+no%3Aassignee) and pick any one.
+2. Comment exactly `/claim`. The bot replies with your slot and the number of your Part 2 issue.
+   - If it says the slot is taken, pick another one.
+   - You can hold only one slot.
+3. When you start Part 2, comment `/claim` on your Part 2 issue too.
+
+Start Part 2 only after your Part 1 PR is merged. Task 5 reads your name and roll number from the file you add in Task 1.
 
 ## Setup (once)
 
-1. Open one of your issues and comment exactly `/claim`. A bot assigns it to you.
-2. Click **Fork** on this repo, then:
+Click **Fork** on this repo, then:
 
 ```bash
 git clone git@github.com:<you>/PR-ASSIGNMENT.git
@@ -13,29 +31,26 @@ cd PR-ASSIGNMENT
 git remote add upstream https://github.com/xDarkPhoneix/PR-ASSIGNMENT.git
 ```
 
-## Every task ends the same way
+## Every part goes the same way
 
 ```bash
-git push -u origin <branch>
+git switch main && git pull upstream main     # start from the latest main
+git switch -c part-1                          # part-2 for Part 2
+# do every task of the part below, committing as you go
+git push -u origin part-1
 ```
 
 Then open a PR from your fork to `xDarkPhoneix/PR-ASSIGNMENT` `main`, fill in the template and write `Closes #<issue number>`.
-CI checks it. If it fails, open the **Details** link, fix, commit, push again. The PR updates by itself.
+CI checks every task in the part and passes only when all of them are done. If it fails, open the **Details** link, fix, commit, push again. The PR updates by itself.
 
-Before each new task, start from the latest `main`:
+Do not squash or rebase your commits: CI reads the revert and cherry-pick messages.
 
-```bash
-git switch main && git pull upstream main
-```
+# Part 1
 
 <a id="task-name"></a>
 ## Task 1: add your name
 
-```bash
-git switch -c add-name
-```
-
-Create `students/<you>.md`:
+Create `students/<you>.md` (your username, not your slot):
 
 ```
 Name: Asha Verma
@@ -48,35 +63,41 @@ git commit -m "Add <you> to students"
 ```
 
 <a id="task-bug"></a>
-## Task 2: fix your bug
+## Task 2: fix a bug
 
-Your issue names your file (`src/js/<you>.js`, `src/cpp/<you>.cpp` or `src/html/<you>.html`) and its test.
+Your issue names your file (`src/js/<slot>.js`, `src/cpp/<slot>.cpp` or `src/html/<slot>.html`) and its test.
 
 ```bash
-git switch -c fix-bug
 # edit ONLY your src file, then run the test from the issue until it passes:
-node --test tests/js/<you>.test.js                                  # JS
-node --test tests/html/<you>.test.js                                # HTML
-g++ -std=c++17 -o test tests/cpp/<you>.test.cpp && ./test           # C++
+node --test tests/js/<slot>.test.js                                 # JS
+node --test tests/html/<slot>.test.js                               # HTML
+g++ -std=c++17 -o test tests/cpp/<slot>.test.cpp && ./test          # C++
 git commit -am "Fix bug in <file>"
 ```
 
 <a id="task-revert"></a>
 ## Task 3: revert a bad commit
 
-Your issue gives the bad commit's SHA. You can also find it with `git log --oneline --grep=@<you>`.
+New to revert? Read [docs/GIT-REVERT.md](docs/GIT-REVERT.md) first.
+
+Your issue gives the bad commit's SHA. You can also find it with `git log --oneline --grep=@<slot>`.
 
 ```bash
-git switch -c revert-task
 git revert <bad-sha>              # this WILL stop with a conflict
 ```
 
-Open `exercises/revert/<you>.txt`. Delete the `<<<<<<<`, `=======`, `>>>>>>>` lines and leave exactly the line the issue asks for.
+Open `exercises/revert/<slot>.txt`. Delete the `<<<<<<<`, `=======`, `>>>>>>>` lines and leave exactly the line the issue asks for.
 
 ```bash
-git add exercises/revert/<you>.txt
+git add exercises/revert/<slot>.txt
 git revert --continue             # keep the default message: CI looks for "This reverts commit ..."
 ```
+
+Part 1 is done: push `part-1` and open the PR.
+
+# Part 2
+
+Wait until your Part 1 PR is merged, then create `part-2` from the latest `main` (see [Every part goes the same way](#every-part-goes-the-same-way)).
 
 <a id="task-cherry"></a>
 ## Task 4: cherry-pick
@@ -84,11 +105,32 @@ git revert --continue             # keep the default message: CI looks for "This
 Forks only copy `main`, so fetch your branch from upstream:
 
 ```bash
-git fetch upstream cherry/<you>
-git log --oneline upstream/cherry/<you>     # see commits A, B, C
-git switch -c cherry-task upstream/main
+git fetch upstream cherry/<slot>
+git log --oneline upstream/cherry/<slot>    # see commits A, B, C
 git cherry-pick -x <sha-A> <sha-C>          # NOT B. The -x is required.
 ```
+
+<a id="task-site"></a>
+## Task 5: add yourself to the class page
+
+`site/index.html` is the live class page. Every slot has one line in it, and you change only yours.
+
+```bash
+grep -n 'id="<slot>"' site/index.html         # find your line number
+```
+
+Put your name and roll number in the line, exactly as they are in `students/<you>.md`:
+
+```html
+<li id="<slot>"></li>                         <!-- before -->
+<li id="<slot>">Asha Verma, 23CS001</li>      <!-- after -->
+```
+
+```bash
+git commit -am "Add <you> to the class page"
+```
+
+Part 2 is done: push `part-2` and open the PR. When it is merged, the class page updates within a minute. Add `#<slot>` to the page URL to jump to your line.
 
 ## If you are the repo owner
 
