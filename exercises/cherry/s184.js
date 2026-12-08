@@ -5,4 +5,8 @@ function greet(name) {
   return "Helo, " + name + "!";
 }
 
-module.exports = { greet };
+function shout(text) {
+  return text.toUpperCase();
+}
+
+module.exports = { greet, shout };
