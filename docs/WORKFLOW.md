@@ -1,4 +1,4 @@
-# PR Assignment — Workflow
+# PR assignment workflow
 
 Each student gets **4 issues**, done in order:
 
@@ -9,7 +9,6 @@ Each student gets **4 issues**, done in order:
 | 3 | Revert a bad commit | `git revert` |
 | 4 | Cherry-pick commits | `git cherry-pick -x` |
 
----
 
 ## 1. Big picture
 
@@ -35,7 +34,6 @@ flowchart TD
     K --> L[progress.sh → CSV for grading]
 ```
 
----
 
 ## 2. Claiming an issue (`/claim`)
 
@@ -53,9 +51,8 @@ flowchart TD
     F --> R4[✅ Assigned to @student. Good luck!]
 ```
 
----
 
-## 3. Task 1 — Add your name
+## 3. Task 1: add your name
 
 ```mermaid
 flowchart LR
@@ -68,7 +65,7 @@ flowchart LR
     F -->|No| H[❌ Rename file]
 ```
 
-## 4. Task 2 — Fix your bug
+## 4. Task 2: fix your bug
 
 ```mermaid
 flowchart LR
@@ -83,7 +80,7 @@ flowchart LR
     G -->|Fail| C
 ```
 
-## 5. Task 3 — Revert a bad commit
+## 5. Task 3: revert a bad commit
 
 The bad commit is followed by a later edit to the **same line**, so `git revert` always conflicts:
 
@@ -122,7 +119,7 @@ flowchart LR
     I -->|No| K[❌ Fix resolution]
 ```
 
-## 6. Task 4 — Cherry-pick
+## 6. Task 4: cherry-pick
 
 ```mermaid
 gitGraph
@@ -150,9 +147,8 @@ flowchart LR
     F -->|No| H[❌ Fix picks]
 ```
 
-> Forks copy only `main` by default — students must fetch `cherry/<username>` from **upstream**.
+> Forks copy only `main` by default, so students must fetch `cherry/<username>` from **upstream**.
 
----
 
 ## 7. Instructor tracking
 

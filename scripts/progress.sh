@@ -19,10 +19,10 @@ status() { local n=$1
   jq -e --argjson n "$n" '.[] | select(.number == $n) | .assignees | length > 0' "$tmp/issues.json" >/dev/null && echo CLAIMED || echo NOT_CLAIMED
 }
 
-echo "roll_no,name,username,name_task,bug,revert,cherry" > progress.csv
+echo "roll_no,name,username,name_task,bug,revert,cherry,site" > progress.csv
 tail -n +2 "$roster" | while IFS=, read -r roll name user; do
   user=${user,,}; row="$roll,$name,$user"
-  for task in name bug revert cherry; do
+  for task in name bug revert cherry site; do
     n=$(awk -F, -v u="$user" -v t="$task" '$1 == u && $2 == t { print $3 }' answers/issues.csv)
     row+=",$([ -n "$n" ] && status "$n" || echo NO_ISSUE)"
   done

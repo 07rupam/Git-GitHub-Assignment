@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # Creates one issue per student per task and records them in answers/issues.csv.
-# Run after generate-bugs.sh, seed-revert.sh, seed-cherry.sh are pushed.
-# usage: TASKS="name bug revert cherry" scripts/create-issues.sh [roster.csv]
+# Run after generate-bugs.sh, seed-revert.sh, seed-cherry.sh, seed-site.sh are pushed.
+# usage: TASKS="name bug revert cherry site" scripts/create-issues.sh [roster.csv]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 roster=${1:-roster.csv}
-tasks=${TASKS:-name bug revert cherry}
+tasks=${TASKS:-name bug revert cherry site}
 repo=$(gh repo view --json nameWithOwner -q .nameWithOwner)
 out=answers/issues.csv
 [ -f "$out" ] || echo "username,task,issue" > "$out"
 
-for t in name bug revert cherry; do gh label create "task:$t" --force >/dev/null; done
+for t in name bug revert cherry site; do gh label create "task:$t" --force >/dev/null; done
 
 body() { local user=$1 task=$2
   echo "<!-- student: $user -->"
@@ -41,11 +41,15 @@ body() { local user=$1 task=$2
       echo "| \`$b\` | B: WIP debug logs | ❌ no |"
       echo "| \`$c\` | C: fix greeting typo | ✅ yes |"
       echo; echo "Bring A and C (not B) onto a branch from \`main\` with \`git cherry-pick -x\`." ;;
+    site)
+      echo "\`site/index.html\` is the live class page. Find **your** line (search for \`id=\"$user\"\`) and add your roll number after your name, like this:"
+      printf '\n```html\n<li id="%s">Your Name, YOUR_ROLL_NO</li>\n```\n' "$user"
+      echo; echo "Use the same roll number as in \`students/$user.md\` (Task 1 must be merged first). Change only your line. When your PR is merged, the page goes live within a minute." ;;
   esac
   echo; echo "Your PR description must contain \`Closes #<this issue number>\`."
 }
 
-declare -A titles=([name]="Task 1: add your name" [bug]="Task 2: fix your bug" [revert]="Task 3: revert a bad commit" [cherry]="Task 4: cherry-pick two commits")
+declare -A titles=([name]="Task 1: add your name" [bug]="Task 2: fix your bug" [revert]="Task 3: revert a bad commit" [cherry]="Task 4: cherry-pick two commits" [site]="Task 5: add your roll number to the class page")
 
 tail -n +2 "$roster" | shuf | while IFS=, read -r _ _ user; do
   user=${user,,}

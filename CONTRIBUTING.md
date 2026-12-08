@@ -64,6 +64,8 @@ git commit -am "Fix bug in <file>"
 <a id="task-revert"></a>
 ## Task 3: revert a bad commit
 
+New to revert? Read [docs/GIT-REVERT.md](docs/GIT-REVERT.md) first.
+
 Your issue gives the bad commit's SHA. You can also find it with `git log --oneline --grep=@<you>`.
 
 ```bash
@@ -89,6 +91,29 @@ git log --oneline upstream/cherry/<you>     # see commits A, B, C
 git switch -c cherry-task upstream/main
 git cherry-pick -x <sha-A> <sha-C>          # NOT B. The -x is required.
 ```
+
+<a id="task-site"></a>
+## Task 5: add your roll number to the class page
+
+`site/index.html` is the live class page. Every student has one line in it, and you change only yours. Task 1 must be merged first: the check reads your roll number from `students/<you>.md`.
+
+```bash
+git switch -c site-task
+grep -n 'id="<you>"' site/index.html          # find your line number
+```
+
+Add a comma, a space and your roll number after your name:
+
+```html
+<li id="<you>">Asha Verma</li>              <!-- before -->
+<li id="<you>">Asha Verma, 23CS001</li>     <!-- after -->
+```
+
+```bash
+git commit -am "Add roll number for <you>"
+```
+
+When your PR is merged, the page updates within a minute. Open it and find yourself by adding `#<you>` to the page URL.
 
 ## If you are the repo owner
 

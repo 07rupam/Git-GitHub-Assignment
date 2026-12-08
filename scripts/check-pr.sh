@@ -12,6 +12,7 @@ mapfile -t files < <(git diff --name-only "$base...$head")
 f=${files[0]}
 [ -f "$f" ] || fail "$f was deleted. Edit it, do not delete it."
 msgs=$(git log --format=%B "$base..$head")
+tmp_base=$(mktemp)
 
 case "$f" in
   students/"$user".md)
@@ -43,6 +44,21 @@ case "$f" in
     ! grep -q DEBUG "$f" || fail "$f still has debug code from commit B"
     grep -q 'function shout' "$f" && grep -q '"Hello, "' "$f" || fail "$f is missing the changes from A or C"
     ok "Task 4 (cherry-pick) passed" ;;
+
+  site/index.html)
+    git show "$base:$f" > "$tmp_base" 2>/dev/null || fail "$f does not exist on main yet"
+    mine="<li id=\"$user\">"
+    old=$(grep -F "$mine" "$tmp_base") || fail "$f has no line for you. Look for: $mine"
+    [ "$(grep -cF "$mine" "$f")" -eq 1 ] || fail "$f must keep exactly one line starting with $mine"
+    diff -q <(grep -vF "$mine" "$tmp_base") <(grep -vF "$mine" "$f") >/dev/null \
+      || fail "Only change YOUR line ($mine). Other lines in $f must stay exactly as on main."
+    roll=$(git show "$base:students/$user.md" 2>/dev/null | sed -n 's/^Roll No: *//p' | tr -d '\r' | sed 's/ *$//') \
+      || fail "Do Task 1 first: students/$user.md must be merged into main"
+    [[ $roll =~ ^[A-Za-z0-9/_-]+$ ]] || fail "Roll No in students/$user.md must be letters, digits, / _ or - (got: '$roll')"
+    expected=${old%</li>}", $roll</li>"
+    got=$(grep -F "$mine" "$f")
+    [ "$got" = "$expected" ] || fail "Your line must be exactly: $expected  (got: $got)"
+    ok "Task 5 (class page) passed" ;;
 
   *) fail "$f is not one of your files. Your files are named after your GitHub username: $user" ;;
 esac
