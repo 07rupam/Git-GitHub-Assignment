@@ -1,20 +1,21 @@
 # PR assignment workflow
 
-Each student gets **4 issues**, done in order:
+Each student gets **2 issues**, one PR each. Part 1 holds Tasks 1 to 3, Part 2 holds Tasks 4 and 5, and Part 2 starts after Part 1 is merged:
 
-| # | Task | Git skill practised |
-|---|---|---|
-| 1 | Add your name | Basic fork → branch → PR |
-| 2 | Fix your bug (JS / C++ / HTML) | Edit, test, PR |
-| 3 | Revert a bad commit | `git revert` |
-| 4 | Cherry-pick commits | `git cherry-pick -x` |
+| Part | # | Task | Git skill practised |
+|---|---|---|---|
+| 1 | 1 | Add your name | Basic fork → branch → PR |
+| 1 | 2 | Fix your bug (JS / C++ / HTML) | Edit, test, PR |
+| 1 | 3 | Revert a bad commit | `git revert` |
+| 2 | 4 | Cherry-pick commits | `git cherry-pick -x` |
+| 2 | 5 | Add your roll number to the class page | Find your line in a shared file, change only it |
 
 
 ## 1. Big picture
 
 ```mermaid
 flowchart TD
-    A[Instructor: roster CSV<br/>roll_no, name, github_username] --> B[Script shuffles roster<br/>& creates 4 issues per student]
+    A[Instructor: roster CSV<br/>roll_no, name, github_username] --> B[Script shuffles roster<br/>& creates 2 issues per student]
     B --> C[Each issue @mentions the student<br/>→ GitHub notification]
     C --> D[Student comments /claim]
     D --> E[Fork → clone → branch]
@@ -56,7 +57,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    A[Fork & clone] --> B[git switch -c add-name]
+    A[Fork & clone] --> B[git switch -c part-1]
     B --> C[Create students/&lt;username&gt;.md<br/>name + roll no]
     C --> D[commit & push]
     D --> E[PR: Closes #N]
@@ -69,7 +70,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A[Read issue:<br/>which file, expected behaviour] --> B[git switch -c fix-bug]
+    A[Read issue:<br/>which file, expected behaviour] --> B[git switch -c part-1]
     B --> C[Fix src/js · src/cpp · src/html file]
     C --> D[Run the test locally]
     D --> E{Passes?}
@@ -98,17 +99,17 @@ gitGraph
     commit id: "1: add greeting"
     commit id: "2: [revert-task] break greeting" type: REVERSE
     commit id: "3: append (edited)"
-    branch revert-task
-    checkout revert-task
+    branch part-1
+    checkout part-1
     commit id: "Revert commit 2 (conflict resolved)" type: HIGHLIGHT
     checkout main
-    merge revert-task id: "PR merged"
+    merge part-1 id: "PR merged"
 ```
 
 ```mermaid
 flowchart LR
     A[git log --oneline<br/>--grep=@username] --> B[Copy SHA of bad commit 2]
-    B --> C[git switch -c revert-task]
+    B --> C[git switch -c part-1]
     C --> D[git revert &lt;sha&gt;]
     D --> E[⚠️ CONFLICT]
     E --> F[Edit file: remove markers,<br/>keep name + '(edited)']
@@ -130,15 +131,15 @@ gitGraph
     commit id: "B: WIP debug logs" type: REVERSE
     commit id: "C: fix typo" type: HIGHLIGHT
     checkout main
-    branch task-cherry
-    checkout task-cherry
+    branch part-2
+    checkout part-2
     cherry-pick id: "A: add helper"
     cherry-pick id: "C: fix typo"
 ```
 
 ```mermaid
 flowchart LR
-    A[git fetch upstream<br/>cherry/&lt;username&gt;] --> B[git switch -c task-cherry<br/>upstream/main]
+    A[git fetch upstream<br/>cherry/&lt;username&gt;] --> B[git switch -c part-2<br/>upstream/main]
     B --> C[git log upstream/cherry/&lt;username&gt;]
     C --> D[git cherry-pick -x A C]
     D --> E[push & PR]
@@ -159,4 +160,4 @@ flowchart LR
     C --> D[roll_no · name · username ·<br/>name · bug · revert · cherry]
 ```
 
-Status per task: `NOT_CLAIMED` → `CLAIMED` → `PR_OPEN` → `CI_PASS` → `MERGED`
+Status per part: `NOT_CLAIMED` → `CLAIMED` → `PR_OPEN` → `CI_PASS` → `MERGED`

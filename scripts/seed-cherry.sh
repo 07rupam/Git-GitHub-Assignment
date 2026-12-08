@@ -32,13 +32,13 @@ for user in $todo; do
   git switch -qc "cherry/$user"
   # A: add helper (pick)
   sed -i 's/^module.exports = { greet };/function shout(text) {\n  return text.toUpperCase();\n}\n\nmodule.exports = { greet, shout };/' "$f"
-  git commit -qam "[cherry-task] @$user A: add shout() helper"; a=$(git rev-parse HEAD)
+  git commit -qm "[cherry-task] @$user A: add shout() helper" -- "$f"; a=$(git rev-parse HEAD)
   # B: debug logs (do NOT pick)
   sed -i '2a console.log("DEBUG: greetings loaded");' "$f"
-  git commit -qam "[cherry-task] @$user B: WIP debug logs"; b=$(git rev-parse HEAD)
+  git commit -qm "[cherry-task] @$user B: WIP debug logs" -- "$f"; b=$(git rev-parse HEAD)
   # C: fix greeting typo (pick)
   sed -i 's/"Helo, "/"Hello, "/' "$f"
-  git commit -qam "[cherry-task] @$user C: fix greeting typo"; c=$(git rev-parse HEAD)
+  git commit -qm "[cherry-task] @$user C: fix greeting typo" -- "$f"; c=$(git rev-parse HEAD)
   git switch -q "$main"
   echo "$user,$a,$b,$c" >> "$out"
   echo "$user A=$a B=$b C=$c"

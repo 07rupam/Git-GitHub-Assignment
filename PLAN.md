@@ -6,7 +6,7 @@ Flow charts: [docs/WORKFLOW.md](docs/WORKFLOW.md)
 ## 1. Goal
 
 About 180 students practise real GitHub contribution: claim an issue, fork, branch, fix, open a PR, pass CI, get merged.
-Each student gets **5 issues of their own**, randomly assigned, with no merge conflicts between students.
+Each student gets **2 issues of their own** (5 tasks between them), randomly assigned, with no merge conflicts between students.
 
 ## 2. Decisions already made
 
@@ -19,6 +19,7 @@ Each student gets **5 issues of their own**, randomly assigned, with no merge co
 | Identity | GitHub username from the roster links student ↔ issues ↔ PRs |
 | Revert task | **Hard variant**: revert causes a conflict the student must resolve |
 | Cherry-pick task | Pick 2 of 3 commits with `git cherry-pick -x` |
+| Issues | 2 per student, 360 in total. Part 1 = Tasks 1, 2, 3; Part 2 = Tasks 4, 5. One PR per issue, and CI passes only when the PR finishes every task of one part |
 | Class page task | One shared `site/index.html`, one line per student; served live from a VM that pulls `main` every minute |
 | GitHub setup | Done by script with `gh` (confirm before each push) |
 
@@ -39,7 +40,7 @@ Each student gets **5 issues of their own**, randomly assigned, with no merge co
 
 ## 4. The five tasks
 
-Every task follows the same loop: `/claim` → fork → branch → do the task → PR with `Closes #N` → CI passes → reviewer merges → issue closes.
+Every part follows the same loop: `/claim` → fork → branch → do all the part's tasks → PR with `Closes #N` → CI passes → reviewer merges → issue closes. Part 2 starts after Part 1 is merged, because Task 5 reads the roll number from the Task 1 file.
 
 ### Task 1: add your name
 - **Student does:** creates `students/<username>.md` with name and roll number.
@@ -95,12 +96,12 @@ CONTRIBUTING.md                    exact commands for all 4 tasks + how to /clai
 .github/PULL_REQUEST_TEMPLATE.md   Closes #N, name, roll no, what changed
 .github/workflows/claim.yml        ✅ exists
 .github/workflows/ci.yml           picks the check based on changed files
-scripts/check-pr.sh                the five checks (name, bug, revert, cherry, site)
+scripts/check-pr.sh                one check per task, then "is this exactly Part 1 or Part 2?"
 scripts/generate-bugs.sh           30 templates → 180 bug files + tests
 scripts/seed-revert.sh             3 commits per student → answers.csv
 scripts/seed-cherry.sh             cherry/<username> branches → answers.csv
 scripts/seed-site.sh               site/index.html, one line per student
-scripts/create-issues.sh           shuffle roster, create 5 issues per student
+scripts/create-issues.sh           shuffle roster, create 2 issues per student
 scripts/progress.sh                progress.csv for grading
 students/README.md                 name file format
 src/{js,cpp,html}/  tests/{js,cpp,html}/
@@ -120,7 +121,7 @@ site/index.html                    the live class page
    2. `seed-revert.sh`
    3. `seed-cherry.sh`
    4. `seed-site.sh`
-   5. `create-issues.sh` (900 issues, about 75 minutes because of rate limits)
+   5. `create-issues.sh` (360 issues, about 30 minutes because of rate limits)
 7. **GitHub settings**
    - Branch protection on `main`: PR required, CI must pass, 1 approval, no force push.
    - Actions: fork PRs need approval only for accounts new to GitHub.
@@ -133,17 +134,17 @@ site/index.html                    the live class page
 `progress.sh` writes one row per student:
 
 ```
-roll_no,name,username,name_task,bug,revert,cherry,site
-23CS001,Asha,asha-v,MERGED,PR_OPEN,CLAIMED,NOT_CLAIMED,NOT_CLAIMED
+roll_no,name,username,part1,part2
+23CS001,Asha,asha-v,MERGED,PR_OPEN
 ```
 
-Status per task: `NOT_CLAIMED` → `CLAIMED` → `PR_OPEN` → `CI_PASS` → `MERGED`.
+Status per part: `NOT_CLAIMED` → `CLAIMED` → `PR_OPEN` → `CI_PASS` → `MERGED`.
 
 ## 8. Open questions
 
-1. **Who reviews about 900 PRs?** TAs added as collaborators, or CI passing + spot checks?
+1. **Who reviews about 360 PRs?** TAs added as collaborators, or CI passing + spot checks?
 2. **Roster:** when will the CSV be ready? The pilot does not need it.
-3. **Revert task:** hard variant only (assumed), or a simple revert issue as well (5 issues per student)?
+3. **Revert task:** hard variant only (assumed), or a simple revert task as well?
 4. **Deadlines:** one deadline for all tasks, or one per task?
 
 ## 9. Known risks

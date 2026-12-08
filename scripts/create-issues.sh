@@ -1,20 +1,23 @@
 #!/usr/bin/env bash
-# Creates one issue per student per task and records them in answers/issues.csv.
+# Creates 2 issues per student and records them in answers/issues.csv:
+#   part1 = Task 1 name + Task 2 bug + Task 3 revert, part2 = Task 4 cherry-pick + Task 5 class page.
+# Each issue is solved with ONE PR (scripts/check-pr.sh enforces that).
 # Run after generate-bugs.sh, seed-revert.sh, seed-cherry.sh, seed-site.sh are pushed.
-# usage: TASKS="name bug revert cherry site" scripts/create-issues.sh [roster.csv]
+# usage: PARTS="part1 part2" scripts/create-issues.sh [roster.csv]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 roster=${1:-roster.csv}
-tasks=${TASKS:-name bug revert cherry site}
+parts=${PARTS:-part1 part2}
+declare -A part_tasks=([part1]="name bug revert" [part2]="cherry site")
 repo=$(gh repo view --json nameWithOwner -q .nameWithOwner)
 out=answers/issues.csv
-[ -f "$out" ] || echo "username,task,issue" > "$out"
+[ -f "$out" ] || echo "username,part,issue" > "$out"
 
-for t in name bug revert cherry site; do gh label create "task:$t" --force >/dev/null; done
+for p in part1 part2; do gh label create "$p" --force >/dev/null; done
 
-body() { local user=$1 task=$2
-  echo "<!-- student: $user -->"
-  echo "@$user this issue is yours. Comment \`/claim\` to get it assigned, then follow [CONTRIBUTING.md](https://github.com/$repo/blob/main/CONTRIBUTING.md#task-$task)."
+task_body() { local user=$1 task=$2
+  echo "### ${titles[$task]}"
+  echo; echo "Commands: [CONTRIBUTING.md](https://github.com/$repo/blob/main/CONTRIBUTING.md#task-$task)"
   echo
   case $task in
     name) echo "Create \`students/$user.md\`:"; echo; printf '```\nName: Your Full Name\nRoll No: Your Roll Number\n```\n' ;;
@@ -44,20 +47,32 @@ body() { local user=$1 task=$2
     site)
       echo "\`site/index.html\` is the live class page. Find **your** line (search for \`id=\"$user\"\`) and add your roll number after your name, like this:"
       printf '\n```html\n<li id="%s">Your Name, YOUR_ROLL_NO</li>\n```\n' "$user"
-      echo; echo "Use the same roll number as in \`students/$user.md\` (Task 1 must be merged first). Change only your line. When your PR is merged, the page goes live within a minute." ;;
+      echo; echo "Use the same roll number as in \`students/$user.md\` (Part 1 must be merged first). Change only your line. When your PR is merged, the page goes live within a minute." ;;
   esac
-  echo; echo "Your PR description must contain \`Closes #<this issue number>\`."
+  echo
 }
 
+body() { local user=$1 part=$2
+  echo "<!-- student: $user -->"
+  echo "@$user this issue is yours. Comment \`/claim\` to get it assigned."
+  echo
+  echo "Do **all** the tasks below on one branch and send them as **one PR**. CI passes only when every task is done."
+  echo
+  for task in ${part_tasks[$part]}; do task_body "$user" "$task"; done
+  echo "Your PR description must contain \`Closes #<this issue number>\`."
+}
+
+declare -A part_titles=([part1]="Part 1: add your name, fix your bug, revert a commit" [part2]="Part 2: cherry-pick, add your roll number to the class page")
 declare -A titles=([name]="Task 1: add your name" [bug]="Task 2: fix your bug" [revert]="Task 3: revert a bad commit" [cherry]="Task 4: cherry-pick two commits" [site]="Task 5: add your roll number to the class page")
 
 tail -n +2 "$roster" | shuf | while IFS=, read -r _ _ user; do
   user=${user,,}
-  for task in $tasks; do
-    grep -q "^$user,$task," "$out" && { echo "skip $user $task"; continue; }
-    url=$(gh issue create -R "$repo" --title "${titles[$task]} (@$user)" --label "task:$task" --body "$(body "$user" "$task")")
-    echo "$user,$task,${url##*/}" >> "$out"
-    echo "$user $task -> $url"
+  for part in $parts; do
+    grep -q "^$user,$part," "$out" && { echo "skip $user $part"; continue; }
+    text=$(body "$user" "$part") || { echo "skip $user $part: missing seed data" >&2; continue; }
+    url=$(gh issue create -R "$repo" --title "${part_titles[$part]} (@$user)" --label "$part" --body "$text")
+    echo "$user,$part,${url##*/}" >> "$out"
+    echo "$user $part -> $url"
     sleep "${SLEEP:-5}" # stay under GitHub's content-creation rate limit
   done
 done

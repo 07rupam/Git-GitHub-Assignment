@@ -2,9 +2,18 @@
 
 Replace `<you>` with your GitHub username in **lowercase** everywhere below.
 
+You have **2 issues**, and each one is done with **one PR**:
+
+| Issue | Tasks | Branch |
+|---|---|---|
+| Part 1 | 1 add your name, 2 fix your bug, 3 revert a bad commit | `part-1` |
+| Part 2 | 4 cherry-pick, 5 add your roll number to the class page | `part-2` |
+
+Start Part 2 only after your Part 1 PR is merged. Task 5 reads your roll number from the file you add in Task 1.
+
 ## Setup (once)
 
-1. Open one of your issues and comment exactly `/claim`. A bot assigns it to you.
+1. Open each of your two issues and comment exactly `/claim`. A bot assigns it to you.
 2. Click **Fork** on this repo, then:
 
 ```bash
@@ -13,27 +22,24 @@ cd PR-ASSIGNMENT
 git remote add upstream https://github.com/xDarkPhoneix/PR-ASSIGNMENT.git
 ```
 
-## Every task ends the same way
+## Every part goes the same way
 
 ```bash
-git push -u origin <branch>
+git switch main && git pull upstream main     # start from the latest main
+git switch -c part-1                          # part-2 for Part 2
+# do every task of the part below, committing as you go
+git push -u origin part-1
 ```
 
 Then open a PR from your fork to `xDarkPhoneix/PR-ASSIGNMENT` `main`, fill in the template and write `Closes #<issue number>`.
-CI checks it. If it fails, open the **Details** link, fix, commit, push again. The PR updates by itself.
+CI checks every task in the part, and passes only when all of them are done. If it fails, open the **Details** link, fix, commit, push again. The PR updates by itself.
 
-Before each new task, start from the latest `main`:
+Do not squash or rebase your commits: CI reads the revert and cherry-pick messages.
 
-```bash
-git switch main && git pull upstream main
-```
+# Part 1
 
 <a id="task-name"></a>
 ## Task 1: add your name
-
-```bash
-git switch -c add-name
-```
 
 Create `students/<you>.md`:
 
@@ -53,7 +59,6 @@ git commit -m "Add <you> to students"
 Your issue names your file (`src/js/<you>.js`, `src/cpp/<you>.cpp` or `src/html/<you>.html`) and its test.
 
 ```bash
-git switch -c fix-bug
 # edit ONLY your src file, then run the test from the issue until it passes:
 node --test tests/js/<you>.test.js                                  # JS
 node --test tests/html/<you>.test.js                                # HTML
@@ -69,7 +74,6 @@ New to revert? Read [docs/GIT-REVERT.md](docs/GIT-REVERT.md) first.
 Your issue gives the bad commit's SHA. You can also find it with `git log --oneline --grep=@<you>`.
 
 ```bash
-git switch -c revert-task
 git revert <bad-sha>              # this WILL stop with a conflict
 ```
 
@@ -80,6 +84,12 @@ git add exercises/revert/<you>.txt
 git revert --continue             # keep the default message: CI looks for "This reverts commit ..."
 ```
 
+Part 1 is done: push `part-1` and open the PR.
+
+# Part 2
+
+Wait until your Part 1 PR is merged, then create `part-2` from the latest `main` (see [Every part goes the same way](#every-part-goes-the-same-way)).
+
 <a id="task-cherry"></a>
 ## Task 4: cherry-pick
 
@@ -88,21 +98,19 @@ Forks only copy `main`, so fetch your branch from upstream:
 ```bash
 git fetch upstream cherry/<you>
 git log --oneline upstream/cherry/<you>     # see commits A, B, C
-git switch -c cherry-task upstream/main
 git cherry-pick -x <sha-A> <sha-C>          # NOT B. The -x is required.
 ```
 
 <a id="task-site"></a>
 ## Task 5: add your roll number to the class page
 
-`site/index.html` is the live class page. Every student has one line in it, and you change only yours. Task 1 must be merged first: the check reads your roll number from `students/<you>.md`.
+`site/index.html` is the live class page. Every student has one line in it, and you change only yours.
 
 ```bash
-git switch -c site-task
 grep -n 'id="<you>"' site/index.html          # find your line number
 ```
 
-Add a comma, a space and your roll number after your name:
+Add a comma, a space and your roll number after your name. Use the same roll number as in `students/<you>.md`:
 
 ```html
 <li id="<you>">Asha Verma</li>              <!-- before -->
@@ -113,7 +121,7 @@ Add a comma, a space and your roll number after your name:
 git commit -am "Add roll number for <you>"
 ```
 
-When your PR is merged, the page updates within a minute. Open it and find yourself by adding `#<you>` to the page URL.
+Part 2 is done: push `part-2` and open the PR. When it is merged, the class page updates within a minute. Add `#<you>` to the page URL to jump to your line.
 
 ## If you are the repo owner
 
