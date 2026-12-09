@@ -2,7 +2,7 @@
 
 Practice real GitHub contribution: claim an issue, fork, branch, fix, open a PR, pass CI, get merged.
 
-Pick any [free Part 1 issue](https://github.com/xDarkPhoneix/PR-ASSIGNMENT/issues?q=is%3Aopen+is%3Aissue+label%3Apart1+no%3Aassignee) and comment `/claim`. That gives you a **slot** (like `s042`): a Part 1 issue and its matching Part 2 issue. Each issue holds several tasks and is done with **one PR**.
+Pick any [free Part 1 issue](https://github.com/xDarkPhoneix/Git-GitHub-Assignment/issues?q=is%3Aopen+is%3Aissue+label%3Apart1+no%3Aassignee) and comment `/claim`. That gives you a **slot** (like `s042`): a Part 1 issue and its matching Part 2 issue. Each issue holds several tasks and is done with **one PR**.
 
 | Issue | # | Task | Git skill |
 |---|---|---|---|
@@ -14,7 +14,7 @@ Pick any [free Part 1 issue](https://github.com/xDarkPhoneix/PR-ASSIGNMENT/issue
 
 **Start with [CONTRIBUTING.md](CONTRIBUTING.md).**
 
-**Live class page:** [xdarkphoneix.github.io/PR-ASSIGNMENT](https://xdarkphoneix.github.io/PR-ASSIGNMENT/). Your name shows up here when your Task 5 PR is merged.
+**Live class page:** [xdarkphoneix.github.io/Git-GitHub-Assignment](https://xdarkphoneix.github.io/Git-GitHub-Assignment/). Your name shows up here when your Task 5 PR is merged.
 
 ## Rules
 

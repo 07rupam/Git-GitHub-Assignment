@@ -8,8 +8,8 @@ The commands are for Ubuntu/Debian. Run them as a user with `sudo`.
 
 ```bash
 sudo apt-get update && sudo apt-get install -y git nginx
-sudo git clone https://github.com/xDarkPhoneix/PR-ASSIGNMENT.git /srv/pr-assignment
-sudo chown -R "$USER" /srv/pr-assignment
+sudo git clone https://github.com/xDarkPhoneix/Git-GitHub-Assignment.git /srv/git-github-assignment
+sudo chown -R "$USER" /srv/git-github-assignment
 ```
 
 ## 2. Point nginx at `site/` only
@@ -21,7 +21,7 @@ sudo tee /etc/nginx/sites-available/class-page >/dev/null <<'NGINX'
 server {
     listen 80 default_server;
     listen [::]:80 default_server;
-    root /srv/pr-assignment/site;
+    root /srv/git-github-assignment/site;
     index index.html;
     add_header Cache-Control "no-cache";
     location / { try_files $uri $uri/ =404; }
@@ -37,7 +37,7 @@ nginx runs as `www-data`, so the files must be world-readable. A fresh clone alr
 ## 3. Pull every minute
 
 ```bash
-( crontab -l 2>/dev/null; echo '* * * * * git -C /srv/pr-assignment pull -q --ff-only >> /tmp/class-page-pull.log 2>&1' ) | crontab -
+( crontab -l 2>/dev/null; echo '* * * * * git -C /srv/git-github-assignment pull -q --ff-only >> /tmp/class-page-pull.log 2>&1' ) | crontab -
 ```
 
 ## 4. Check it
@@ -49,4 +49,4 @@ curl -s -o /dev/null -w '%{http_code}\n' http://localhost/.git/config   # must p
 
 Then open `http://<vm-ip>/` in a browser, and make sure the VM's firewall or cloud security group allows port 80.
 
-If the page stops updating, look at `/tmp/class-page-pull.log`. The usual cause is someone editing files in `/srv/pr-assignment` by hand, which makes `--ff-only` refuse to pull. Fix with `git -C /srv/pr-assignment reset --hard origin/main`.
+If the page stops updating, look at `/tmp/class-page-pull.log`. The usual cause is someone editing files in `/srv/git-github-assignment` by hand, which makes `--ff-only` refuse to pull. Fix with `git -C /srv/git-github-assignment reset --hard origin/main`.

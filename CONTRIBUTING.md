@@ -13,7 +13,7 @@ Every slot is a pair of issues, done with **one PR each**:
 | Part 1 | 1 add your name, 2 fix a bug, 3 revert a bad commit | `part-1` |
 | Part 2 | 4 cherry-pick, 5 add yourself to the class page | `part-2` |
 
-1. Open the [free Part 1 issues](https://github.com/xDarkPhoneix/PR-ASSIGNMENT/issues?q=is%3Aopen+is%3Aissue+label%3Apart1+no%3Aassignee) and pick any one.
+1. Open the [free Part 1 issues](https://github.com/xDarkPhoneix/Git-GitHub-Assignment/issues?q=is%3Aopen+is%3Aissue+label%3Apart1+no%3Aassignee) and pick any one.
 2. Comment exactly `/claim`. The bot replies with your slot and the number of your Part 2 issue.
    - If it says the slot is taken, pick another one.
    - You can hold only one slot.
@@ -26,9 +26,9 @@ Start Part 2 only after your Part 1 PR is merged. Task 5 reads your name and rol
 Click **Fork** on this repo, then:
 
 ```bash
-git clone git@github.com:<you>/PR-ASSIGNMENT.git
-cd PR-ASSIGNMENT
-git remote add upstream https://github.com/xDarkPhoneix/PR-ASSIGNMENT.git
+git clone git@github.com:<you>/Git-GitHub-Assignment.git
+cd Git-GitHub-Assignment
+git remote add upstream https://github.com/xDarkPhoneix/Git-GitHub-Assignment.git
 ```
 
 ## Every part goes the same way
@@ -40,7 +40,7 @@ git switch -c part-1                          # part-2 for Part 2
 git push -u origin part-1
 ```
 
-Then open a PR from your fork to `xDarkPhoneix/PR-ASSIGNMENT` `main`, fill in the template and write `Closes #<issue number>`.
+Then open a PR from your fork to `xDarkPhoneix/Git-GitHub-Assignment` `main`, fill in the template and write `Closes #<issue number>`.
 CI checks every task in the part and passes only when all of them are done. If it fails, open the **Details** link, fix, commit, push again. The PR updates by itself.
 
 Do not squash or rebase your commits: CI reads the revert and cherry-pick messages.
@@ -115,7 +115,7 @@ git cherry-pick -x <sha-A> <sha-C>          # NOT B. The -x is required.
 <a id="task-site"></a>
 ## Task 5: add yourself to the class page
 
-`site/index.html` is the [live class page](https://xdarkphoneix.github.io/PR-ASSIGNMENT/). It has one line per roll number, labelled with the roll number's last 3 digits, and you change only yours. For roll number 20260101042 that is line `r042`:
+`site/index.html` is the [live class page](https://xdarkphoneix.github.io/Git-GitHub-Assignment/). It has one line per roll number, labelled with the roll number's last 3 digits, and you change only yours. For roll number 20260101042 that is line `r042`:
 
 ```bash
 grep -n 'id="r042"' site/index.html           # find your line number
@@ -132,12 +132,12 @@ Write your name after the number, exactly as it is in `students/<you>.md`, with 
 git commit -am "Add <you> to the class page"
 ```
 
-Part 2 is done: push `part-2` and open the PR. When it is merged, the [class page](https://xdarkphoneix.github.io/PR-ASSIGNMENT/) updates within a few minutes. Open [https://xdarkphoneix.github.io/PR-ASSIGNMENT/#r042](https://xdarkphoneix.github.io/PR-ASSIGNMENT/#r042) (with your 3 digits) to jump to your line.
+Part 2 is done: push `part-2` and open the PR. When it is merged, the [class page](https://xdarkphoneix.github.io/Git-GitHub-Assignment/) updates within a few minutes. Open [https://xdarkphoneix.github.io/Git-GitHub-Assignment/#r042](https://xdarkphoneix.github.io/Git-GitHub-Assignment/#r042) (with your 3 digits) to jump to your line.
 
 ## If you are the repo owner
 
 You cannot fork your own repo. Skip the fork and use this repo as both `origin` and `upstream`, so every command above works:
 
 ```bash
-git remote add upstream https://github.com/xDarkPhoneix/PR-ASSIGNMENT.git
+git remote add upstream https://github.com/xDarkPhoneix/Git-GitHub-Assignment.git
 ```

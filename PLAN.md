@@ -1,6 +1,6 @@
 # Plan: student Git and GitHub Assignment repo
 
-Repo: https://github.com/xDarkPhoneix/PR-ASSIGNMENT (public)
+Repo: https://github.com/xDarkPhoneix/Git-GitHub-Assignment (public)
 Flow charts: [docs/WORKFLOW.md](docs/WORKFLOW.md)
 
 ## 1. Goal
