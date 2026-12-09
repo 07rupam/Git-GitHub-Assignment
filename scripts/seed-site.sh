@@ -7,7 +7,7 @@
 # usage: scripts/seed-site.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
-first=1 last=191  # roll numbers 20260101001 to 20260101181, plus 182-191 for teacher testing
+first=1 last=191  # Roll No 001 to 181, plus 182-191 for teacher testing
 page=site/index.html
 mkdir -p site
 tmp=$(mktemp)
@@ -109,8 +109,8 @@ HTML
 <h2>Add yourself</h2>
 <ol>
 <li>Get your Part 1 PR merged so <code>students/&lt;you&gt;.md</code> is on main.</li>
-<li>Find the line for the last 3 digits of your roll number, e.g. 20260101042: <code>grep -n 'id="r042"' site/index.html</code></li>
-<li>Write your name after the number, <code>&lt;li id="r042"&gt;042 Asha Verma&lt;/li&gt;</code>, change nothing else, and open a PR.</li>
+<li>Find the line for your 3-digit Roll No, e.g. 042: <code>grep -n 'id="r042"' site/index.html</code></li>
+<li>Write your GitHub username after the number, <code>&lt;li id="r042"&gt;042 asha-verma&lt;/li&gt;</code>, change nothing else, and open a PR.</li>
 </ol>
 </section>
 <footer>Built one pull request at a time.</footer>

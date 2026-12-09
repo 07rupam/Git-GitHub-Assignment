@@ -21,7 +21,7 @@ Issues are an **open pool of 190 slots** (180 students + 10 spare). Any student 
 | Issues | 2 per slot, 380 in total. Part 1 = Tasks 1, 2, 3; Part 2 = Tasks 4, 5. One PR per issue, and CI passes only when the PR finishes every task of one part |
 | Revert task | **Hard variant**: revert causes a conflict the student must resolve |
 | Cherry-pick task | Pick 2 of 3 commits with `git cherry-pick -x` |
-| Class page task | One shared `site/index.html`, one line per roll number (20260101001–181, shown as `001`–`181`); deployed to GitHub Pages on every push to `main` |
+| Class page task | One shared `site/index.html`, one line per 3-digit Roll No (`001`–`181`); deployed to GitHub Pages on every push to `main` |
 | GitHub setup | Done by script with `gh` (confirm before each push) |
 
 ## 3. Status
@@ -40,10 +40,10 @@ Issues are an **open pool of 190 slots** (180 students + 10 spare). Any student 
 
 ## 4. The five tasks
 
-A student claims a free Part 1 issue, which gives them slot `sNNN`. Every part follows the same loop: fork → branch → do all the part's tasks → PR with `Closes #N` → CI passes → reviewer merges → issue closes. Part 2 starts after Part 1 is merged, because Task 5 reads the name and roll number from the Task 1 file.
+A student claims a free Part 1 issue, which gives them slot `sNNN`. Every part follows the same loop: fork → branch → do all the part's tasks → PR with `Closes #N` → CI passes → reviewer merges → issue closes. Part 2 starts after Part 1 is merged, because Task 5 reads the username and roll number from the Task 1 file.
 
 ### Task 1: add your name
-- **Student does:** creates `students/<username>.md` with name and roll number.
+- **Student does:** creates `students/<username>.md` with their GitHub username as `Name` and the last 3 digits of their roll number as `Roll No`. No real names or full roll numbers go in the public repo.
 - **CI checks:** the filename matches the PR author's username, and both lines are present.
 
 ### Task 2: fix a bug
@@ -80,10 +80,10 @@ A student claims a free Part 1 issue, which gives them slot `sNNN`. Every part f
 
 ### Task 5: add yourself to the class page
 - **Setup:** `seed-site.sh` builds `site/index.html` with one `<li id="rNNN">NNN</li>` per roll number (last 3 digits), with a blank line between entries. Git reports a conflict when two PRs edit directly adjacent lines; one unchanged line between them lets every PR merge cleanly (tested). Empty lines are hidden on the page.
-- **Student does:** finds the line for their roll number's last 3 digits and changes it to `<li id="r042">042 Name</li>`.
+- **Student does:** finds the line for their 3-digit Roll No and changes it to `<li id="r042">042 username</li>`.
 - **CI checks:**
   1. Every line except the student's own is the same as on `main`.
-  2. Their roll is 20260101001–181, its line is still unfilled on `main`, and it has exactly the Name from their merged `students/<username>.md` (so Part 1 must be merged first).
+  2. Their Roll No is 001–181, its line is still unfilled on `main`, and it has exactly the Name from their merged `students/<username>.md` (so Part 1 must be merged first).
   3. The name has no `<`, `>`, `&` or `"`, so no HTML can reach the live page.
 - **Going live:** `.github/workflows/pages.yml` publishes only `site/` to GitHub Pages on every push to `main` that touches it.
 
@@ -92,7 +92,7 @@ A student claims a free Part 1 issue, which gives them slot `sNNN`. Every part f
 ```
 README.md                          what the repo is, rules
 CONTRIBUTING.md                    how to claim a slot + exact commands for all 5 tasks
-.github/PULL_REQUEST_TEMPLATE.md   Closes #N, name, roll no, what changed
+.github/PULL_REQUEST_TEMPLATE.md   Closes #N, username, 3-digit roll no, what changed
 .github/workflows/claim.yml        open-pool /claim: one slot per student, Part 2 only for the Part 1 holder
 .github/workflows/ci.yml           finds the author's slot, then runs check-pr.sh from main
 scripts/check-pr.sh                one check per task, then "is this exactly Part 1 or Part 2?"
@@ -133,7 +133,7 @@ site/index.html                    the live class page
 
 ```
 slot,username,roll_no,name,part1,part2
-s042,asha-v,23CS001,"Asha Verma",MERGED,PR_OPEN
+s042,asha-v,042,asha-v,MERGED,PR_OPEN
 s043,,,"",NOT_CLAIMED,NOT_CLAIMED
 ```
 
@@ -147,11 +147,11 @@ Status per part: `NOT_CLAIMED` → `CLAIMED` → `PR_OPEN` → `CI_PASS` → `ME
 
 ## 9. Known risks
 
-- **Anyone with a GitHub account can claim a slot**, including people outside the class. Only the slots matter for grading, and `progress.sh` shows each holder's name and roll number, so outsiders are easy to spot. 10 spare slots cover a few of them.
+- **Anyone with a GitHub account can claim a slot**, including people outside the class. Only the slots matter for grading, and `progress.sh` shows each holder's username and 3-digit roll number; match them against `roster.csv` (kept local) to spot outsiders. 10 spare slots cover a few of them.
 - **Two students with the same bug** (about 5 per bug) can copy each other's fix. The revert and cherry-pick exercises are unique per slot.
 - **Students rebasing or squashing** can remove the revert / cherry-pick message lines CI looks for; `CONTRIBUTING.md` says not to squash.
 - **HTML checks are text checks**, not a real validator; review is the real check there.
 - **History clutter:** 570 seed commits on `main` and 190 `cherry/*` branches. Harmless, but permanent.
-- **The live page shows every student's name and roll number publicly.** Check that students are fine with that, or put the VM behind a login.
+- **The live page and `students/` are public.** They hold only GitHub usernames and the last 3 digits of roll numbers, never real names or full roll numbers.
 - **The VM must serve only `site/`.** Serving the repo root would expose `.git` and `answers/`.
 - **Seeding pushes directly to `main`**, so it must happen before branch protection is switched on.
