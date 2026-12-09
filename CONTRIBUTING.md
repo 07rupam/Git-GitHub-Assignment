@@ -54,8 +54,10 @@ Create `students/<you>.md` (your username, not your slot):
 
 ```
 Name: Asha Verma
-Roll No: 23CS001
+Roll No: 20260101042
 ```
+
+Use your full roll number (20260101001 to 20260101181).
 
 ```bash
 git add students/<you>.md
@@ -113,24 +115,24 @@ git cherry-pick -x <sha-A> <sha-C>          # NOT B. The -x is required.
 <a id="task-site"></a>
 ## Task 5: add yourself to the class page
 
-`site/index.html` is the live class page. Every slot has one line in it, and you change only yours.
+`site/index.html` is the live class page. It has one line per roll number, labelled with the roll number's last 3 digits, and you change only yours. For roll number 20260101042 that is line `r042`:
 
 ```bash
-grep -n 'id="<slot>"' site/index.html         # find your line number
+grep -n 'id="r042"' site/index.html           # find your line number
 ```
 
-Put your name and roll number in the line, exactly as they are in `students/<you>.md`:
+Write your name after the number, exactly as it is in `students/<you>.md`, with one space between them:
 
 ```html
-<li id="<slot>"></li>                         <!-- before -->
-<li id="<slot>">Asha Verma, 23CS001</li>      <!-- after -->
+<li id="r042">042</li>                        <!-- before -->
+<li id="r042">042 Asha Verma</li>             <!-- after -->
 ```
 
 ```bash
 git commit -am "Add <you> to the class page"
 ```
 
-Part 2 is done: push `part-2` and open the PR. When it is merged, the class page updates within a minute. Add `#<slot>` to the page URL to jump to your line.
+Part 2 is done: push `part-2` and open the PR. When it is merged, the class page updates within a few minutes. Add `#r042` (your 3 digits) to the page URL to jump to your line.
 
 ## If you are the repo owner
 

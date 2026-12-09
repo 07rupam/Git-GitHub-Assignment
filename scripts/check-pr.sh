@@ -22,13 +22,16 @@ tasks=()
 
 # Name and Roll No from a students file, trimmed
 field() { sed -n "s/^$1: *//p" | tr -d '\r' | sed 's/ *$//' | head -1; }
+# Class roll numbers: 20260101001 to 20260101181
+valid_roll() { [[ $1 =~ ^20260101([0-9]{3})$ ]] && (( 10#${BASH_REMATCH[1]} >= 1 && 10#${BASH_REMATCH[1]} <= 181 )); }
 
 for f in "${files[@]}"; do
   [ -f "$f" ] || fail "$f was deleted. Edit it, do not delete it."
   case "$f" in
     students/"$user".md)
       grep -Eq '^Name: *[^ ]' "$f" || fail "$f needs a line like: Name: Asha Verma"
-      grep -Eq '^Roll No: *[^ ]' "$f" || fail "$f needs a line like: Roll No: 23CS001"
+      roll=$(field "Roll No" < "$f")
+      valid_roll "$roll" || fail "$f needs a line like: Roll No: 20260101042 (your roll number, 20260101001 to 20260101181; got: '$roll')"
       ok "Task 1 (add your name) passed"; tasks+=(name) ;;
 
     src/js/"$slot".js)
@@ -61,18 +64,19 @@ for f in "${files[@]}"; do
 
     site/index.html)
       git show "$base:$f" > "$tmp_base" 2>/dev/null || fail "$f does not exist on main yet"
-      mine="<li id=\"$slot\">"
-      grep -qF "$mine" "$tmp_base" || fail "$f has no line for your slot. Look for: $mine"
+      sfile=$(git show "$base:students/$user.md" 2>/dev/null) || fail "Part 1 must be merged first: students/$user.md is not on main yet"
+      name=$(field Name <<<"$sfile"); roll=$(field "Roll No" <<<"$sfile")
+      valid_roll "$roll" || fail "Roll No in students/$user.md must be 20260101001 to 20260101181 (got: '$roll')"
+      n=${roll: -3}
+      mine="<li id=\"r$n\">"
+      grep -qxF "$mine$n</li>" "$tmp_base" || fail "The line for roll $n in $f is already filled on main. Ask your teacher."
       [ "$(grep -cF "$mine" "$f")" -eq 1 ] || fail "$f must keep exactly one line starting with $mine"
       diff -q <(grep -vF "$mine" "$tmp_base") <(grep -vF "$mine" "$f") >/dev/null \
         || fail "Only change YOUR line ($mine). Other lines in $f must stay exactly as on main."
-      sfile=$(git show "$base:students/$user.md" 2>/dev/null) || fail "Part 1 must be merged first: students/$user.md is not on main yet"
-      name=$(field Name <<<"$sfile"); roll=$(field "Roll No" <<<"$sfile")
-      # These go onto a public page: no HTML allowed
+      # This goes onto a public page: no HTML allowed
       safe='^[^<>&"]{1,80}$'
       [[ $name =~ $safe ]] || fail "Name in students/$user.md must be 1-80 characters without < > & \" (got: '$name')"
-      [[ $roll =~ ^[A-Za-z0-9/_-]+$ ]] || fail "Roll No in students/$user.md must be letters, digits, / _ or - (got: '$roll')"
-      expected="<li id=\"$slot\">$name, $roll</li>"
+      expected="$mine$n $name</li>"
       got=$(grep -F "$mine" "$f")
       [ "$got" = "$expected" ] || fail "Your line must be exactly: $expected  (got: $got)"
       ok "Task 5 (class page) passed"; tasks+=(site) ;;

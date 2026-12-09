@@ -52,9 +52,9 @@ task_body() { local slot=$1 task=$2
       echo "| \`$c\` | C: fix greeting typo | ✅ yes |"
       echo; echo "Bring A and C (not B) onto a branch from \`main\` with \`git cherry-pick -x\`." ;;
     site)
-      echo "\`site/index.html\` is the live class page. Find **your slot's** line (search for \`id=\"$slot\"\`) and put your name and roll number in it:"
-      printf '\n```html\n<li id="%s"></li>                          <!-- before -->\n<li id="%s">Asha Verma, 23CS001</li>       <!-- after -->\n```\n' "$slot" "$slot"
-      echo; echo "Use exactly the Name and Roll No from your \`students/<your-github-username>.md\` (Part 1 must be merged first). Change only your line. When your PR is merged, the page goes live within a minute." ;;
+      echo "\`site/index.html\` is the live class page. Find the line for the **last 3 digits of your roll number** (for 20260101042, search for \`id=\"r042\"\`) and write your name after the number:"
+      printf '\n```html\n<li id="r042">042</li>               <!-- before -->\n<li id="r042">042 Asha Verma</li>    <!-- after -->\n```\n'
+      echo; echo "Use exactly the Name from your \`students/<your-github-username>.md\` (Part 1 must be merged first). Change only your line. When your PR is merged, the page goes live within a few minutes." ;;
   esac
   echo
 }

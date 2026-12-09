@@ -21,7 +21,7 @@ Issues are an **open pool of 190 slots** (180 students + 10 spare). Any student 
 | Issues | 2 per slot, 380 in total. Part 1 = Tasks 1, 2, 3; Part 2 = Tasks 4, 5. One PR per issue, and CI passes only when the PR finishes every task of one part |
 | Revert task | **Hard variant**: revert causes a conflict the student must resolve |
 | Cherry-pick task | Pick 2 of 3 commits with `git cherry-pick -x` |
-| Class page task | One shared `site/index.html`, one line per slot; served live from a VM that pulls `main` every minute |
+| Class page task | One shared `site/index.html`, one line per roll number (20260101001–181, shown as `001`–`181`); deployed to GitHub Pages on every push to `main` |
 | GitHub setup | Done by script with `gh` (confirm before each push) |
 
 ## 3. Status
@@ -79,13 +79,13 @@ A student claims a free Part 1 issue, which gives them slot `sNNN`. Every part f
 - **CI checks:** commit messages contain `cherry picked from commit A` and `...C`, not `...B`, and no debug code is in the file.
 
 ### Task 5: add yourself to the class page
-- **Setup:** `seed-site.sh` builds `site/index.html` with one empty `<li id="<slot>"></li>` per slot, with a blank line between entries. Git reports a conflict when two PRs edit directly adjacent lines; one unchanged line between them lets every PR merge cleanly (tested). Empty lines are hidden on the page.
-- **Student does:** finds their slot's line and changes it to `<li id="<slot>">Name, ROLL_NO</li>`.
+- **Setup:** `seed-site.sh` builds `site/index.html` with one `<li id="rNNN">NNN</li>` per roll number (last 3 digits), with a blank line between entries. Git reports a conflict when two PRs edit directly adjacent lines; one unchanged line between them lets every PR merge cleanly (tested). Empty lines are hidden on the page.
+- **Student does:** finds the line for their roll number's last 3 digits and changes it to `<li id="r042">042 Name</li>`.
 - **CI checks:**
   1. Every line except the student's own is the same as on `main`.
-  2. Their line has exactly the Name and Roll No from their merged `students/<username>.md` (so Part 1 must be merged first).
-  3. The name has no `<`, `>`, `&` or `"`, and the roll number is only letters, digits, `/`, `_` or `-`, so no HTML can reach the live page.
-- **Going live:** the VM keeps a clone of the repo and runs `git pull --ff-only` from cron every minute. nginx serves only the `site/` folder.
+  2. Their roll is 20260101001–181, its line is still unfilled on `main`, and it has exactly the Name from their merged `students/<username>.md` (so Part 1 must be merged first).
+  3. The name has no `<`, `>`, `&` or `"`, so no HTML can reach the live page.
+- **Going live:** `.github/workflows/pages.yml` publishes only `site/` to GitHub Pages on every push to `main` that touches it.
 
 ## 5. Files
 
