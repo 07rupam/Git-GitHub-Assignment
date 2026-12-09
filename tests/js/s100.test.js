@@ -1,8 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { sumTo } = require('../../src/js/s100.js');
+const { absoluteValue } = require('../../src/js/s100.js');
 
-test('sumTo adds every number from 1 to n', () => {
-  assert.strictEqual(sumTo(1), 1);
-  assert.strictEqual(sumTo(10), 55);
+test('absoluteValue works as expected', () => {
+  assert.strictEqual(absoluteValue(-7), 7);
+  assert.strictEqual(absoluteValue(4), 4);
 });

@@ -4,9 +4,7 @@
 #include "../../src/cpp/s093.cpp"
 
 int main() {
-    assert(isPrime(11));
-    assert(!isPrime(33));
-    assert(!isPrime(1));
-    assert(!isPrime(0));
+    assert(nextNumber(5) == 6);
+    assert(nextNumber(0) == 1);
     std::puts("all tests passed");
 }

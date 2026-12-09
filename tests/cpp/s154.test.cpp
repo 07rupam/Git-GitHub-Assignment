@@ -5,7 +5,6 @@
 #include "../../src/cpp/s154.cpp"
 
 int main() {
-    assert(std::fabs(average({4, 6}) - 5.0) < 1e-9);
-    assert(std::fabs(average({6, 7}) - 6.5) < 1e-9);
+    assert(std::fabs(avgThree(3.0, 6.0, 9.0) - 6.0) < 1e-9);
     std::puts("all tests passed");
 }

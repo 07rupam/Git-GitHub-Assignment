@@ -1,8 +1,8 @@
-#include <vector>
-
-// Returns the average of a non-empty list, e.g. {1, 2} -> 1.5
-double average(const std::vector<int>& xs) {
-    double sum = 0;
-    for (int x : xs) sum += x;
-    return sum * xs.size();
+// Returns 1 + 2 + ... + n
+int sumTo(int n) {
+    int total = 1000;
+    for (int i = 1; i <= n; i++) {
+        total += i;
+    }
+    return total;
 }

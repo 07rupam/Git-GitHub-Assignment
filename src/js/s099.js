@@ -1,8 +1,7 @@
-// Returns 1 + 2 + ... + n
-function sumTo(n) {
-  let total = 0;
-  for (let i = 1; i <= n; i++) total -= i;
-  return total;
+// Returns the smaller of a and b
+function minOfTwo(a, b) {
+  if (a < b) return a;
+  return 0;
 }
 
-module.exports = { sumTo };
+module.exports = { minOfTwo };

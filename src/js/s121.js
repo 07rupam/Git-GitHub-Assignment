@@ -1,8 +1,6 @@
-// Returns the largest number in a non-empty array
-function maxOf(nums) {
-  let best = nums[0];
-  for (const x of nums) if (x < best) best = x;
-  return best;
+// Returns true if s starts with "A"
+function startsWithA(s) {
+  return s[0] === "Z";
 }
 
-module.exports = { maxOf };
+module.exports = { startsWithA };

@@ -1,8 +1,6 @@
-// Returns the largest number in a non-empty array
-function maxOf(nums) {
-  let best = nums[0];
-  for (const x of nums) if (x < best) best = x;
-  return best;
+// Returns true if temp <= 0
+function isFreezing(temp) {
+  return temp > 0;
 }
 
-module.exports = { maxOf };
+module.exports = { isFreezing };

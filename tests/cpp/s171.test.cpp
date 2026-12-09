@@ -4,9 +4,7 @@
 #include "../../src/cpp/s171.cpp"
 
 int main() {
-    assert(isPrime(17));
-    assert(!isPrime(51));
-    assert(!isPrime(1));
-    assert(!isPrime(0));
+    assert(productThree(2, 3, 4) == 24);
+    assert(productThree(1, 5, 2) == 10);
     std::puts("all tests passed");
 }

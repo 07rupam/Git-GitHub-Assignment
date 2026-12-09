@@ -1,10 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { maxOf } = require('../../src/js/s040.js');
+const { triangleArea } = require('../../src/js/s040.js');
 
-test('maxOf works with positive numbers', () => {
-  assert.strictEqual(maxOf([3, 10, 5]), 10);
-});
-test('maxOf works when every number is negative', () => {
-  assert.strictEqual(maxOf([-8, -4, -13]), -4);
+test('triangleArea works as expected', () => {
+  assert.strictEqual(triangleArea(4, 6), 12);
+  assert.strictEqual(triangleArea(5, 4), 10);
 });

@@ -4,9 +4,7 @@
 #include "../../src/cpp/s174.cpp"
 
 int main() {
-    assert(isPrime(13));
-    assert(!isPrime(39));
-    assert(!isPrime(1));
-    assert(!isPrime(0));
+    assert(totalCost(15, 4) == 60);
+    assert(totalCost(10, 3) == 30);
     std::puts("all tests passed");
 }

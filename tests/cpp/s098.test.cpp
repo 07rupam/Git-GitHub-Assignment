@@ -6,6 +6,6 @@
 
 int main() {
     assert(std::fabs(average({4, 6}) - 5.0) < 1e-9);
-    assert(std::fabs(average({4, 5}) - 4.5) < 1e-9);
+    assert(std::fabs(average({6, 7}) - 6.5) < 1e-9);
     std::puts("all tests passed");
 }

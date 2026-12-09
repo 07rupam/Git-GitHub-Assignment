@@ -1,11 +1,10 @@
 #undef NDEBUG
 #include <cassert>
-#include <cmath>
 #include <cstdio>
 #include "../../src/cpp/s081.cpp"
 
 int main() {
-    assert(std::fabs(average({4, 6}) - 5.0) < 1e-9);
-    assert(std::fabs(average({1, 2}) - 1.5) < 1e-9);
+    assert(maxTwo(8, 3) == 8);
+    assert(maxTwo(3, 8) == 8);
     std::puts("all tests passed");
 }

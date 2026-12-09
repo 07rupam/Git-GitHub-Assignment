@@ -1,8 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { sumTo } = require('../../src/js/s166.js');
+const { isWeekend } = require('../../src/js/s166.js');
 
-test('sumTo adds every number from 1 to n', () => {
-  assert.strictEqual(sumTo(1), 1);
-  assert.strictEqual(sumTo(9), 45);
+test('isWeekend works as expected', () => {
+  assert.strictEqual(isWeekend("Saturday"), true);
+  assert.strictEqual(isWeekend("Tuesday"), false);
 });

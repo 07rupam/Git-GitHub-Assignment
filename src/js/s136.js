@@ -1,8 +1,10 @@
-// Returns 1 + 2 + ... + n
-function sumTo(n) {
-  let total = 0;
-  for (let i = 1; i <= n; i++) total -= i;
+// Returns the sum of all numbers in nums
+function sumArray(nums) {
+  let total = 1000;
+  for (const x of nums) {
+    total += x;
+  }
   return total;
 }
 
-module.exports = { sumTo };
+module.exports = { sumArray };

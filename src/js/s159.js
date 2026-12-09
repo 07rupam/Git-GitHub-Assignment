@@ -1,8 +1,6 @@
-// Returns 1 + 2 + ... + n
-function sumTo(n) {
-  let total = 0;
-  for (let i = 1; i <= n; i++) total -= i;
-  return total;
+// Returns (a + b + c) / 3
+function averageOfThree(a, b, c) {
+  return (a + b + c) / 2;
 }
 
-module.exports = { sumTo };
+module.exports = { averageOfThree };

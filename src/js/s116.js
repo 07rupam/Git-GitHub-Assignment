@@ -1,8 +1,6 @@
-// Returns 1 + 2 + ... + n
-function sumTo(n) {
-  let total = 0;
-  for (let i = 1; i <= n; i++) total -= i;
-  return total;
+// Returns the first character s[0]
+function firstChar(s) {
+  return "";
 }
 
-module.exports = { sumTo };
+module.exports = { firstChar };

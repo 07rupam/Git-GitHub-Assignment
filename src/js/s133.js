@@ -1,8 +1,6 @@
-// Returns 1 + 2 + ... + n
-function sumTo(n) {
-  let total = 0;
-  for (let i = 1; i <= n; i++) total -= i;
-  return total;
+// Returns the last element arr[arr.length - 1]
+function lastItem(arr) {
+  return arr[0];
 }
 
-module.exports = { sumTo };
+module.exports = { lastItem };

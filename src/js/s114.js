@@ -1,8 +1,6 @@
-// Returns the largest number in a non-empty array
-function maxOf(nums) {
-  let best = nums[0];
-  for (const x of nums) if (x < best) best = x;
-  return best;
+// Returns the length of s (s.length)
+function stringLength(s) {
+  return 0;
 }
 
-module.exports = { maxOf };
+module.exports = { stringLength };

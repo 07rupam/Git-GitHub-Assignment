@@ -1,8 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { sumTo } = require('../../src/js/s071.js');
+const { celsiusToFahrenheit } = require('../../src/js/s071.js');
 
-test('sumTo adds every number from 1 to n', () => {
-  assert.strictEqual(sumTo(1), 1);
-  assert.strictEqual(sumTo(10), 55);
+test('celsiusToFahrenheit works as expected', () => {
+  assert.strictEqual(celsiusToFahrenheit(0), 32);
+  assert.strictEqual(celsiusToFahrenheit(100), 212);
 });

@@ -1,10 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { maxOf } = require('../../src/js/s146.js');
+const { minInArray } = require('../../src/js/s146.js');
 
-test('maxOf works with positive numbers', () => {
-  assert.strictEqual(maxOf([7, 14, 9]), 14);
-});
-test('maxOf works when every number is negative', () => {
-  assert.strictEqual(maxOf([-12, -8, -17]), -8);
+test('minInArray works as expected', () => {
+  assert.strictEqual(minInArray([5, 2, 8]), 2);
+  assert.strictEqual(minInArray([-7, -3, -12]), -12);
 });

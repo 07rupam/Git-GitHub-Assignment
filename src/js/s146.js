@@ -1,8 +1,10 @@
-// Returns the largest number in a non-empty array
-function maxOf(nums) {
-  let best = nums[0];
-  for (const x of nums) if (x < best) best = x;
-  return best;
+// Returns the smallest number in a non-empty array
+function minInArray(nums) {
+  let smallest = nums[0];
+  for (const x of nums) {
+    if (x < smallest) smallest = x;
+  }
+  return 0;
 }
 
-module.exports = { maxOf };
+module.exports = { minInArray };

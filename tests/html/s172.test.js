@@ -2,8 +2,6 @@ const test = require('node:test');
 const assert = require('node:assert');
 const html = require('node:fs').readFileSync(__dirname + '/../../src/html/s172.html', 'utf8');
 
-test('every <img> has a non-empty alt attribute', () => {
-  const imgs = html.match(/<img\b[^>]*>/gi) || [];
-  assert.ok(imgs.length > 0, 'the image must stay on the page');
-  for (const img of imgs) assert.match(img, /\balt="[^"]+"/i, img + ' has no alt text');
+test('password input has type="password"', () => {
+  assert.match(html, /<input\b[^>]*\btype="password"/i, 'password input needs type="password"');
 });

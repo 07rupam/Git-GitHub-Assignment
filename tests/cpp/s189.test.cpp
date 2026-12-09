@@ -4,9 +4,7 @@
 #include "../../src/cpp/s189.cpp"
 
 int main() {
-    assert(isPrime(7));
-    assert(!isPrime(21));
-    assert(!isPrime(1));
-    assert(!isPrime(0));
+    assert(greet("Asha") == "Hello, Asha");
+    assert(greet("Sam") == "Hello, Sam");
     std::puts("all tests passed");
 }

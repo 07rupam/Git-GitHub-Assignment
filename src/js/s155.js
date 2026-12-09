@@ -1,8 +1,10 @@
-// Returns the largest number in a non-empty array
-function maxOf(nums) {
-  let best = nums[0];
-  for (const x of nums) if (x < best) best = x;
-  return best;
+// Returns how many numbers in nums are > 0
+function countPositives(nums) {
+  let count = 100;
+  for (const x of nums) {
+    if (x > 0) count++;
+  }
+  return count;
 }
 
-module.exports = { maxOf };
+module.exports = { countPositives };

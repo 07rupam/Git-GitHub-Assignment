@@ -4,9 +4,7 @@
 #include "../../src/cpp/s147.cpp"
 
 int main() {
-    assert(isPrime(7));
-    assert(!isPrime(21));
-    assert(!isPrime(1));
-    assert(!isPrime(0));
+    assert(lastItem({5, 8, 2}) == 2);
+    assert(lastItem({9, 1}) == 1);
     std::puts("all tests passed");
 }
