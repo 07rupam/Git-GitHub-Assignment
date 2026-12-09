@@ -1,4 +1,4 @@
-# PR Assignment
+# Git and GitHub Assignment
 
 Practice real GitHub contribution: claim an issue, fork, branch, fix, open a PR, pass CI, get merged.
 

@@ -1,4 +1,4 @@
-# Plan: student PR assignment repo
+# Plan: student Git and GitHub Assignment repo
 
 Repo: https://github.com/xDarkPhoneix/PR-ASSIGNMENT (public)
 Flow charts: [docs/WORKFLOW.md](docs/WORKFLOW.md)

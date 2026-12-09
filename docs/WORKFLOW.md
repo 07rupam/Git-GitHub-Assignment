@@ -1,4 +1,4 @@
-# PR assignment workflow
+# Git and GitHub Assignment workflow
 
 Issues are an open pool of numbered **slots** (`s001` to `s190`). Any student claims one free slot, which is 2 issues with one PR each. Part 1 holds Tasks 1 to 3, Part 2 holds Tasks 4 and 5, and Part 2 starts after Part 1 is merged:
 
