@@ -60,7 +60,7 @@ flowchart TD
 ```mermaid
 flowchart LR
     A[Fork & clone] --> B[git switch -c part-1]
-    B --> C[Create students/&lt;username&gt;.md<br/>name + roll no]
+    B --> C[Create students/&lt;username&gt;.md<br/>GitHub username + 3-digit roll no]
     C --> D[commit & push]
     D --> E[PR: Closes #N]
     E --> F{CI: filename ==<br/>PR author?}

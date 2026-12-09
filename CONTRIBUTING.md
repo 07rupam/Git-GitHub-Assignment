@@ -19,7 +19,7 @@ Every slot is a pair of issues, done with **one PR each**:
    - You can hold only one slot.
 3. When you start Part 2, comment `/claim` on your Part 2 issue too.
 
-Start Part 2 only after your Part 1 PR is merged. Task 5 reads your name and roll number from the file you add in Task 1.
+Start Part 2 only after your Part 1 PR is merged. Task 5 reads your username and roll number from the file you add in Task 1.
 
 ## Setup (once)
 
@@ -53,11 +53,11 @@ Do not squash or rebase your commits: CI reads the revert and cherry-pick messag
 Create `students/<you>.md` (your username, not your slot):
 
 ```
-Name: Asha Verma
-Roll No: 20260101042
+Name: <you>
+Roll No: 042
 ```
 
-Use your full roll number (20260101001 to 20260101181).
+`Name` is your GitHub username, not your real name. `Roll No` is only the last 3 digits of your roll number (001 to 181). This repo is public, so nothing else about you goes in it.
 
 ```bash
 git add students/<you>.md
@@ -115,17 +115,17 @@ git cherry-pick -x <sha-A> <sha-C>          # NOT B. The -x is required.
 <a id="task-site"></a>
 ## Task 5: add yourself to the class page
 
-`site/index.html` is the [live class page](https://xdarkphoneix.github.io/Git-GitHub-Assignment/). It has one line per roll number, labelled with the roll number's last 3 digits, and you change only yours. For roll number 20260101042 that is line `r042`:
+`site/index.html` is the [live class page](https://xdarkphoneix.github.io/Git-GitHub-Assignment/). It has one line per 3-digit Roll No, and you change only yours. For Roll No 042 that is line `r042`:
 
 ```bash
 grep -n 'id="r042"' site/index.html           # find your line number
 ```
 
-Write your name after the number, exactly as it is in `students/<you>.md`, with one space between them:
+Write your GitHub username after the number, exactly as the `Name` in `students/<you>.md`, with one space between them:
 
 ```html
 <li id="r042">042</li>                        <!-- before -->
-<li id="r042">042 Asha Verma</li>             <!-- after -->
+<li id="r042">042 asha-verma</li>             <!-- after -->
 ```
 
 ```bash

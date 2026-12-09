@@ -26,8 +26,8 @@ task_body() { local slot=$1 task=$2
   case $task in
     name)
       echo "Create \`students/<your-github-username>.md\` (username in lowercase):"
-      printf '\n```\nName: Your Full Name\nRoll No: 20260101042\n```\n'
-      echo; echo "Use your own full roll number (20260101001 to 20260101181)." ;;
+      printf '\n```\nName: your-github-username\nRoll No: 042\n```\n'
+      echo; echo "Name is your GitHub username (not your real name). Roll No is only the **last 3 digits** of your roll number (001 to 181)." ;;
     bug)
       local f test; f=$(ls src/*/"$slot".* 2>/dev/null) || { echo "no bug file for $slot" >&2; return 1; }
       test=$(ls tests/*/"$slot".test.*)
@@ -53,9 +53,9 @@ task_body() { local slot=$1 task=$2
       echo "| \`$c\` | C: fix greeting typo | ✅ yes |"
       echo; echo "Bring A and C (not B) onto a branch from \`main\` with \`git cherry-pick -x\`." ;;
     site)
-      echo "\`site/index.html\` is the live class page. Find the line for the **last 3 digits of your roll number** (for 20260101042, search for \`id=\"r042\"\`) and write your name after the number:"
-      printf '\n```html\n<li id="r042">042</li>               <!-- before -->\n<li id="r042">042 Asha Verma</li>    <!-- after -->\n```\n'
-      echo; echo "Use exactly the Name from your \`students/<your-github-username>.md\` (Part 1 must be merged first). Change only your line. When your PR is merged, the page goes live within a few minutes." ;;
+      echo "\`site/index.html\` is the live class page. Find the line for your 3-digit Roll No (for 042, search for \`id=\"r042\"\`) and write your GitHub username after the number:"
+      printf '\n```html\n<li id="r042">042</li>               <!-- before -->\n<li id="r042">042 asha-verma</li>    <!-- after -->\n```\n'
+      echo; echo "Use exactly the Name (your GitHub username) from your \`students/<your-github-username>.md\` (Part 1 must be merged first). Change only your line. When your PR is merged, the page goes live within a few minutes." ;;
   esac
   echo
 }

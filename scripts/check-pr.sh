@@ -22,16 +22,17 @@ tasks=()
 
 # Name and Roll No from a students file, trimmed
 field() { sed -n "s/^$1: *//p" | tr -d '\r' | sed 's/ *$//' | head -1; }
-# Class roll numbers: 20260101001 to 20260101181; 182-191 are teacher test rolls
-valid_roll() { [[ $1 =~ ^20260101([0-9]{3})$ ]] && (( 10#${BASH_REMATCH[1]} >= 1 && 10#${BASH_REMATCH[1]} <= 191 )); }
+# Roll No is the last 3 digits of the class roll number: 001 to 181; 182-191 are teacher test rolls
+valid_roll() { [[ $1 =~ ^[0-9]{3}$ ]] && (( 10#$1 >= 1 && 10#$1 <= 191 )); }
 
 for f in "${files[@]}"; do
   [ -f "$f" ] || fail "$f was deleted. Edit it, do not delete it."
   case "$f" in
     students/"$user".md)
-      grep -Eq '^Name: *[^ ]' "$f" || fail "$f needs a line like: Name: Asha Verma"
+      name=$(field Name < "$f")
+      [ "${name,,}" = "$user" ] || fail "$f needs a line like: Name: $user (your GitHub username, not your real name; got: '$name')"
       roll=$(field "Roll No" < "$f")
-      valid_roll "$roll" || fail "$f needs a line like: Roll No: 20260101042 (your roll number, 20260101001 to 20260101181; got: '$roll')"
+      valid_roll "$roll" || fail "$f needs a line like: Roll No: 042 (only the last 3 digits of your roll number, 001 to 181; got: '$roll')"
       ok "Task 1 (add your name) passed"; tasks+=(name) ;;
 
     src/js/"$slot".js)
@@ -66,8 +67,8 @@ for f in "${files[@]}"; do
       git show "$base:$f" > "$tmp_base" 2>/dev/null || fail "$f does not exist on main yet"
       sfile=$(git show "$base:students/$user.md" 2>/dev/null) || fail "Part 1 must be merged first: students/$user.md is not on main yet"
       name=$(field Name <<<"$sfile"); roll=$(field "Roll No" <<<"$sfile")
-      valid_roll "$roll" || fail "Roll No in students/$user.md must be 20260101001 to 20260101181 (got: '$roll')"
-      n=${roll: -3}
+      valid_roll "$roll" || fail "Roll No in students/$user.md must be 3 digits, 001 to 181 (got: '$roll')"
+      n=$roll
       mine="<li id=\"r$n\">"
       grep -qxF "$mine$n</li>" "$tmp_base" || fail "The line for roll $n in $f is already filled on main. Ask your teacher."
       [ "$(grep -cF "$mine" "$f")" -eq 1 ] || fail "$f must keep exactly one line starting with $mine"
