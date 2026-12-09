@@ -22,8 +22,8 @@ tasks=()
 
 # Name and Roll No from a students file, trimmed
 field() { sed -n "s/^$1: *//p" | tr -d '\r' | sed 's/ *$//' | head -1; }
-# Class roll numbers: 20260101001 to 20260101181
-valid_roll() { [[ $1 =~ ^20260101([0-9]{3})$ ]] && (( 10#${BASH_REMATCH[1]} >= 1 && 10#${BASH_REMATCH[1]} <= 181 )); }
+# Class roll numbers: 20260101001 to 20260101181; 182-191 are teacher test rolls
+valid_roll() { [[ $1 =~ ^20260101([0-9]{3})$ ]] && (( 10#${BASH_REMATCH[1]} >= 1 && 10#${BASH_REMATCH[1]} <= 191 )); }
 
 for f in "${files[@]}"; do
   [ -f "$f" ] || fail "$f was deleted. Edit it, do not delete it."
