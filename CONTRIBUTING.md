@@ -115,7 +115,7 @@ git cherry-pick -x <sha-A> <sha-C>          # NOT B. The -x is required.
 <a id="task-site"></a>
 ## Task 5: add yourself to the class page
 
-`site/index.html` is the live class page. It has one line per roll number, labelled with the roll number's last 3 digits, and you change only yours. For roll number 20260101042 that is line `r042`:
+`site/index.html` is the [live class page](https://xdarkphoneix.github.io/PR-ASSIGNMENT/). It has one line per roll number, labelled with the roll number's last 3 digits, and you change only yours. For roll number 20260101042 that is line `r042`:
 
 ```bash
 grep -n 'id="r042"' site/index.html           # find your line number
@@ -132,7 +132,7 @@ Write your name after the number, exactly as it is in `students/<you>.md`, with 
 git commit -am "Add <you> to the class page"
 ```
 
-Part 2 is done: push `part-2` and open the PR. When it is merged, the class page updates within a few minutes. Add `#r042` (your 3 digits) to the page URL to jump to your line.
+Part 2 is done: push `part-2` and open the PR. When it is merged, the [class page](https://xdarkphoneix.github.io/PR-ASSIGNMENT/) updates within a few minutes. Open [https://xdarkphoneix.github.io/PR-ASSIGNMENT/#r042](https://xdarkphoneix.github.io/PR-ASSIGNMENT/#r042) (with your 3 digits) to jump to your line.
 
 ## If you are the repo owner
 

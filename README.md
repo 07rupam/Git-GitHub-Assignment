@@ -14,6 +14,8 @@ Pick any [free Part 1 issue](https://github.com/xDarkPhoneix/PR-ASSIGNMENT/issue
 
 **Start with [CONTRIBUTING.md](CONTRIBUTING.md).**
 
+**Live class page:** [xdarkphoneix.github.io/PR-ASSIGNMENT](https://xdarkphoneix.github.io/PR-ASSIGNMENT/). Your name shows up here when your Task 5 PR is merged.
+
 ## Rules
 
 - One slot per student. `/claim` refuses a second one, and refuses a slot someone else already holds.
