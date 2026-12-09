@@ -12,7 +12,7 @@ cat > "src/js/$u.js" <<JS
 // Returns 1 + 2 + ... + n
 function sumTo(n) {
   let total = 0;
-  for (let i = 1; i < n; i++) total += i;
+  for (let i = 1; i <= n; i++) total -= i;
   return total;
 }
 
@@ -34,8 +34,8 @@ t_js_max() { local u=$1 v=$2
 cat > "src/js/$u.js" <<JS
 // Returns the largest number in a non-empty array
 function maxOf(nums) {
-  let best = 0;
-  for (const x of nums) if (x > best) best = x;
+  let best = nums[0];
+  for (const x of nums) if (x < best) best = x;
   return best;
 }
 
@@ -61,9 +61,9 @@ cat > "src/cpp/$u.cpp" <<CPP
 
 // Returns the average of a non-empty list, e.g. {1, 2} -> 1.5
 double average(const std::vector<int>& xs) {
-    int sum = 0;
+    double sum = 0;
     for (int x : xs) sum += x;
-    return sum / xs.size();
+    return sum * xs.size();
 }
 CPP
 cat > "tests/cpp/$u.test.cpp" <<CPP
@@ -85,6 +85,7 @@ t_cpp_prime() { local u=$1 v=$2 primes=(7 11 13 17 19 23)
 cat > "src/cpp/$u.cpp" <<CPP
 // Returns true if n is a prime number
 bool isPrime(int n) {
+    if (n < 2) return true;
     for (int i = 2; i * i <= n; i++)
         if (n % i == 0) return false;
     return true;
@@ -116,7 +117,7 @@ cat > "src/html/$u.html" <<HTML
 </head>
 <body>
   <h1>All about ${topics[v]}</h1>
-  <img src="${topics[v],,}.png">
+  <img src="${topics[v],,}.png" atl="A picture of ${topics[v],,}">
   <p>Screen readers cannot describe the picture above.</p>
 </body>
 </html>
@@ -144,7 +145,7 @@ cat > "src/html/$u.html" <<HTML
 </head>
 <body>
   <form>
-    <label>Your ${fields[v]}</label>
+    <label for="${fields[v]}s">Your ${fields[v]}</label>
     <input id="${fields[v]}" name="${fields[v]}">
     <button type="submit">Send</button>
   </form>
