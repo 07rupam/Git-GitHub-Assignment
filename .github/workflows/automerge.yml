@@ -1,0 +1,31 @@
+name: Auto-merge Part 1
+
+# Runs after "Check PR" finishes. Never checks out PR code: this job has a write token.
+on:
+  workflow_run:
+    workflows: [Check PR]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write # merging closes the linked issue
+
+jobs:
+  merge:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        # workflow_run gives no PR number for fork PRs, so find the open PR by its head commit
+        run: |
+          pr=$(gh pr list -R "$GITHUB_REPOSITORY" --state open --search "$SHA" --json number,headRefOid \
+            -q ".[] | select(.headRefOid == \"$SHA\") | .number" | head -1)
+          [ -n "$pr" ] || { echo "No open PR at $SHA (already merged or new commits pushed)"; exit 0; }
+          # Part 1 only: Part 2 (site/, exercises/cherry/) stays for the teacher to merge
+          other=$(gh pr diff -R "$GITHUB_REPOSITORY" "$pr" --name-only | grep -Ev '^(students/[^/]+\.md|src/(js|html|cpp)/s[0-9]{3}\.(js|html|cpp)|exercises/revert/s[0-9]{3}\.txt)$' || true)
+          [ -z "$other" ] || { echo "PR #$pr is not Part 1, leaving it: $other"; exit 0; }
+          # --match-head-commit: refuse if the student pushed after this check ran
+          gh pr merge -R "$GITHUB_REPOSITORY" "$pr" --merge --match-head-commit "$SHA"
