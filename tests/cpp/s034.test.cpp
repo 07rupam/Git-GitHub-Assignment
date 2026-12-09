@@ -4,9 +4,7 @@
 #include "../../src/cpp/s034.cpp"
 
 int main() {
-    assert(isPrime(23));
-    assert(!isPrime(69));
-    assert(!isPrime(1));
-    assert(!isPrime(0));
+    assert(rectArea(4, 5) == 20);
+    assert(rectArea(3, 7) == 21);
     std::puts("all tests passed");
 }

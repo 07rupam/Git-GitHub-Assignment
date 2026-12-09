@@ -1,8 +1,6 @@
-// Returns the largest number in a non-empty array
-function maxOf(nums) {
-  let best = nums[0];
-  for (const x of nums) if (x < best) best = x;
-  return best;
+// Returns the last character s[s.length - 1]
+function lastChar(s) {
+  return s[0];
 }
 
-module.exports = { maxOf };
+module.exports = { lastChar };

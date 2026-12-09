@@ -4,9 +4,7 @@
 #include "../../src/cpp/s067.cpp"
 
 int main() {
-    assert(isPrime(7));
-    assert(!isPrime(21));
-    assert(!isPrime(1));
-    assert(!isPrime(0));
+    assert(isNegative(-4));
+    assert(!isNegative(6));
     std::puts("all tests passed");
 }

@@ -4,9 +4,7 @@
 #include "../../src/cpp/s183.cpp"
 
 int main() {
-    assert(isPrime(23));
-    assert(!isPrime(69));
-    assert(!isPrime(1));
-    assert(!isPrime(0));
+    assert(isLeapYearSimple(2024));
+    assert(!isLeapYearSimple(2023));
     std::puts("all tests passed");
 }

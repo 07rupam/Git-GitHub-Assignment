@@ -1,8 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { sumTo } = require('../../src/js/s143.js');
+const { maxInArray } = require('../../src/js/s143.js');
 
-test('sumTo adds every number from 1 to n', () => {
-  assert.strictEqual(sumTo(1), 1);
-  assert.strictEqual(sumTo(9), 45);
+test('maxInArray works as expected', () => {
+  assert.strictEqual(maxInArray([2, 9, 4]), 9);
+  assert.strictEqual(maxInArray([-7, -3, -12]), -3);
 });

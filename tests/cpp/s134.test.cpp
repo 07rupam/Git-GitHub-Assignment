@@ -4,9 +4,6 @@
 #include "../../src/cpp/s134.cpp"
 
 int main() {
-    assert(isPrime(23));
-    assert(!isPrime(69));
-    assert(!isPrime(1));
-    assert(!isPrime(0));
+    assert(countOdds({1, 2, 3, 4, 5}) == 3);
     std::puts("all tests passed");
 }

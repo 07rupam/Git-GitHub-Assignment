@@ -1,8 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { sumTo } = require('../../src/js/s122.js');
+const { containsWord } = require('../../src/js/s122.js');
 
-test('sumTo adds every number from 1 to n', () => {
-  assert.strictEqual(sumTo(1), 1);
-  assert.strictEqual(sumTo(7), 28);
+test('containsWord works as expected', () => {
+  assert.strictEqual(containsWord("hello world", "world"), true);
+  assert.strictEqual(containsWord("hello world", "cat"), false);
 });

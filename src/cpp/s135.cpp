@@ -1,7 +1,10 @@
-// Returns true if n is a prime number
-bool isPrime(int n) {
-    if (n < 2) return true;
-    for (int i = 2; i * i <= n; i++)
-        if (n % i == 0) return false;
-    return true;
+#include <vector>
+
+// Returns how many zeros are in xs
+int countZeros(const std::vector<int>& xs) {
+    int count = 100;
+    for (int x : xs) {
+        if (x == 0) count++;
+    }
+    return count;
 }

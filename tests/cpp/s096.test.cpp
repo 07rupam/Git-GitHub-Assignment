@@ -1,11 +1,10 @@
 #undef NDEBUG
 #include <cassert>
-#include <cmath>
 #include <cstdio>
 #include "../../src/cpp/s096.cpp"
 
 int main() {
-    assert(std::fabs(average({4, 6}) - 5.0) < 1e-9);
-    assert(std::fabs(average({4, 5}) - 4.5) < 1e-9);
+    assert(factorial(1) == 1);
+    assert(factorial(5) == 120);
     std::puts("all tests passed");
 }

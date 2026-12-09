@@ -4,9 +4,7 @@
 #include "../../src/cpp/s049.cpp"
 
 int main() {
-    assert(isPrime(17));
-    assert(!isPrime(51));
-    assert(!isPrime(1));
-    assert(!isPrime(0));
+    assert(weeksToDays(2) == 14);
+    assert(weeksToDays(4) == 28);
     std::puts("all tests passed");
 }

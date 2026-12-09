@@ -4,9 +4,6 @@
 #include "../../src/cpp/s135.cpp"
 
 int main() {
-    assert(isPrime(13));
-    assert(!isPrime(39));
-    assert(!isPrime(1));
-    assert(!isPrime(0));
+    assert(countZeros({0, 1, 0, 2, 0}) == 3);
     std::puts("all tests passed");
 }

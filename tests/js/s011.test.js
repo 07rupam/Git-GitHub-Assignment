@@ -1,10 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { maxOf } = require('../../src/js/s011.js');
+const { divide } = require('../../src/js/s011.js');
 
-test('maxOf works with positive numbers', () => {
-  assert.strictEqual(maxOf([3, 10, 5]), 10);
-});
-test('maxOf works when every number is negative', () => {
-  assert.strictEqual(maxOf([-8, -4, -13]), -4);
+test('divide works as expected', () => {
+  assert.strictEqual(divide(12, 3), 4);
+  assert.strictEqual(divide(9, 2), 4.5);
 });

@@ -4,9 +4,7 @@
 #include "../../src/cpp/s005.cpp"
 
 int main() {
-    assert(isPrime(11));
-    assert(!isPrime(33));
-    assert(!isPrime(1));
-    assert(!isPrime(0));
+    assert(multiply(3, 4) == 12);
+    assert(multiply(6, 5) == 30);
     std::puts("all tests passed");
 }

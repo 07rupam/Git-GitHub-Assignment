@@ -1,8 +1,6 @@
-// Returns 1 + 2 + ... + n
-function sumTo(n) {
-  let total = 0;
-  for (let i = 1; i <= n; i++) total -= i;
-  return total;
+// Returns true if score >= 40
+function isPassing(score) {
+  return score < 40;
 }
 
-module.exports = { sumTo };
+module.exports = { isPassing };

@@ -1,8 +1,10 @@
-// Returns 1 + 2 + ... + n
-function sumTo(n) {
-  let total = 0;
-  for (let i = 1; i <= n; i++) total -= i;
-  return total;
+// Returns how many numbers in nums are even
+function countEvens(nums) {
+  let count = 100;
+  for (const x of nums) {
+    if (x % 2 === 0) count++;
+  }
+  return count;
 }
 
-module.exports = { sumTo };
+module.exports = { countEvens };

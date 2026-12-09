@@ -1,8 +1,7 @@
-// Returns the largest number in a non-empty array
-function maxOf(nums) {
-  let best = nums[0];
-  for (const x of nums) if (x < best) best = x;
-  return best;
+// Returns 0 if n < 0, otherwise returns n
+function clampToZero(n) {
+  if (n < 0) return -1;
+  return n;
 }
 
-module.exports = { maxOf };
+module.exports = { clampToZero };

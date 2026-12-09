@@ -1,8 +1,10 @@
-// Returns 1 + 2 + ... + n
-function sumTo(n) {
-  let total = 0;
-  for (let i = 1; i <= n; i++) total -= i;
-  return total;
+// Returns the largest number in a non-empty array
+function maxInArray(nums) {
+  let largest = nums[0];
+  for (const x of nums) {
+    if (x > largest) largest = x;
+  }
+  return 0;
 }
 
-module.exports = { sumTo };
+module.exports = { maxInArray };

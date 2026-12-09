@@ -36,7 +36,7 @@ Issues are an **open pool of 190 slots** (180 students + 10 spare). Any student 
 | Pilot issues from the per-student design (#1, #3, #4, #5) | ⏳ Close them; they use the old format |
 | Seeding 190 slots + creating 380 issues | ⏳ Not run yet |
 | VM for the live page | ⏳ Not set up yet |
-| Bug templates | 6 templates × 6 variants = 36 different bugs, so each repeats about 5 times across 190 slots. Add `t_*` functions in `generate-bugs.sh` for more |
+| Bug templates | 189 different bugs, one per slot (64 JS, 64 C++, 61 HTML), listed as a table at the bottom of `generate-bugs.sh`. s190 is left out because it is already fixed |
 
 ## 4. The five tasks
 

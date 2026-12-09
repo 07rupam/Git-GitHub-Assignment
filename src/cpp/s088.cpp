@@ -1,7 +1,5 @@
-// Returns true if n is a prime number
-bool isPrime(int n) {
-    if (n < 2) return true;
-    for (int i = 2; i * i <= n; i++)
-        if (n % i == 0) return false;
-    return true;
+// Returns |n|
+int absVal(int n) {
+    if (n < 0) return n;
+    return n;
 }

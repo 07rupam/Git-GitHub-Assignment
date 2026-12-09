@@ -4,9 +4,7 @@
 #include "../../src/cpp/s150.cpp"
 
 int main() {
-    assert(isPrime(23));
-    assert(!isPrime(69));
-    assert(!isPrime(1));
-    assert(!isPrime(0));
+    assert(containsTarget({1, 4, 7}, 4));
+    assert(!containsTarget({1, 4, 7}, 9));
     std::puts("all tests passed");
 }

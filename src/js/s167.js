@@ -1,8 +1,6 @@
-// Returns 1 + 2 + ... + n
-function sumTo(n) {
-  let total = 0;
-  for (let i = 1; i <= n; i++) total -= i;
-  return total;
+// Returns true if arr.includes(target)
+function hasElement(arr, target) {
+  return false;
 }
 
-module.exports = { sumTo };
+module.exports = { hasElement };

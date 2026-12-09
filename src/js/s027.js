@@ -1,8 +1,6 @@
-// Returns the largest number in a non-empty array
-function maxOf(nums) {
-  let best = nums[0];
-  for (const x of nums) if (x < best) best = x;
-  return best;
+// Returns n / 2
+function halfNumber(n) {
+  return n * 2;
 }
 
-module.exports = { maxOf };
+module.exports = { halfNumber };

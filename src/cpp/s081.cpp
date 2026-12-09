@@ -1,8 +1,5 @@
-#include <vector>
-
-// Returns the average of a non-empty list, e.g. {1, 2} -> 1.5
-double average(const std::vector<int>& xs) {
-    double sum = 0;
-    for (int x : xs) sum += x;
-    return sum * xs.size();
+// Returns the larger of a and b
+int maxTwo(int a, int b) {
+    if (a > b) return a;
+    return 0;
 }

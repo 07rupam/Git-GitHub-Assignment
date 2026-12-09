@@ -1,8 +1,7 @@
-// Returns the largest number in a non-empty array
-function maxOf(nums) {
-  let best = nums[0];
-  for (const x of nums) if (x < best) best = x;
-  return best;
+// Returns the larger of a and b
+function maxOfTwo(a, b) {
+  if (a > b) return a;
+  return 0;
 }
 
-module.exports = { maxOf };
+module.exports = { maxOfTwo };

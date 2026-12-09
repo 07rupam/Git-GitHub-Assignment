@@ -1,8 +1,4 @@
-#include <vector>
-
-// Returns the average of a non-empty list, e.g. {1, 2} -> 1.5
-double average(const std::vector<int>& xs) {
-    double sum = 0;
-    for (int x : xs) sum += x;
-    return sum * xs.size();
+// Returns 4 * side
+int squarePerimeter(int side) {
+    return side + 4;
 }

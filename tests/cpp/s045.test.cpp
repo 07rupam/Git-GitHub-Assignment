@@ -4,9 +4,7 @@
 #include "../../src/cpp/s045.cpp"
 
 int main() {
-    assert(isPrime(17));
-    assert(!isPrime(51));
-    assert(!isPrime(1));
-    assert(!isPrime(0));
+    assert(minutesToSeconds(2) == 120);
+    assert(minutesToSeconds(3) == 180);
     std::puts("all tests passed");
 }

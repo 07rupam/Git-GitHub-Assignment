@@ -1,8 +1,6 @@
-// Returns the largest number in a non-empty array
-function maxOf(nums) {
-  let best = nums[0];
-  for (const x of nums) if (x < best) best = x;
-  return best;
+// Returns weeks * 7
+function weeksToDays(weeks) {
+  return weeks * 10;
 }
 
-module.exports = { maxOf };
+module.exports = { weeksToDays };

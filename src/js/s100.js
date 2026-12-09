@@ -1,8 +1,7 @@
-// Returns 1 + 2 + ... + n
-function sumTo(n) {
-  let total = 0;
-  for (let i = 1; i <= n; i++) total -= i;
-  return total;
+// Returns the positive value |n|
+function absoluteValue(n) {
+  if (n < 0) return n;
+  return n;
 }
 
-module.exports = { sumTo };
+module.exports = { absoluteValue };

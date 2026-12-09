@@ -1,8 +1,6 @@
-// Returns 1 + 2 + ... + n
-function sumTo(n) {
-  let total = 0;
-  for (let i = 1; i <= n; i++) total -= i;
-  return total;
+// Returns days * 24
+function daysToHours(days) {
+  return days * 10;
 }
 
-module.exports = { sumTo };
+module.exports = { daysToHours };

@@ -1,10 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { maxOf } = require('../../src/js/s027.js');
+const { halfNumber } = require('../../src/js/s027.js');
 
-test('maxOf works with positive numbers', () => {
-  assert.strictEqual(maxOf([5, 12, 7]), 12);
-});
-test('maxOf works when every number is negative', () => {
-  assert.strictEqual(maxOf([-10, -6, -15]), -6);
+test('halfNumber works as expected', () => {
+  assert.strictEqual(halfNumber(10), 5);
+  assert.strictEqual(halfNumber(7), 3.5);
 });

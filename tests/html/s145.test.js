@@ -2,8 +2,6 @@ const test = require('node:test');
 const assert = require('node:assert');
 const html = require('node:fs').readFileSync(__dirname + '/../../src/html/s145.html', 'utf8');
 
-test('every <input> is linked to a <label for="...">', () => {
-  const ids = [...html.matchAll(/<input\b[^>]*\bid="([^"]+)"/gi)].map(m => m[1]);
-  assert.ok(ids.length > 0, 'the input must stay on the page');
-  for (const id of ids) assert.match(html, new RegExp('<label\\b[^>]*\\bfor="' + id + '"', 'i'), 'no <label for="' + id + '">');
+test('<html> has a language attribute like lang="en"', () => {
+  assert.match(html, /<html\b[^>]*\blang="[a-z]{2,}(-[a-z]{2,})?"/i, '<html> needs a language code like lang="en"');
 });

@@ -4,9 +4,7 @@
 #include "../../src/cpp/s088.cpp"
 
 int main() {
-    assert(isPrime(17));
-    assert(!isPrime(51));
-    assert(!isPrime(1));
-    assert(!isPrime(0));
+    assert(absVal(-7) == 7);
+    assert(absVal(4) == 4);
     std::puts("all tests passed");
 }

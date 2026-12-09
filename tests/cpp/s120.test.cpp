@@ -4,9 +4,7 @@
 #include "../../src/cpp/s120.cpp"
 
 int main() {
-    assert(isPrime(17));
-    assert(!isPrime(51));
-    assert(!isPrime(1));
-    assert(!isPrime(0));
+    assert(minInVector({5, 1, 8}) == 1);
+    assert(minInVector({-7, -3, -12}) == -12);
     std::puts("all tests passed");
 }
