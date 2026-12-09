@@ -2,7 +2,7 @@
 
 Practice real GitHub contribution: claim an issue, fork, branch, fix, open a PR, pass CI, get merged.
 
-Pick any [free Part 1 issue](https://github.com/xDarkPhoneix/Git-GitHub-Assignment/issues?q=is%3Aopen+is%3Aissue+label%3Apart1+no%3Aassignee) and comment `/claim`. That gives you a **slot** (like `s042`): a Part 1 issue and its matching Part 2 issue. Each issue holds several tasks and is done with **one PR**.
+Pick any [free Part 1 issue](https://github.com/xDarkPhoneix/Git-GitHub-Assignment/issues?q=is%3Aopen+is%3Aissue+label%3Apart1+no%3Aassignee) and comment `/claim`. That gives you a **slot** (like `s042`): a Part 1 issue and its matching Part 2 issue. Each issue holds several tasks and is done with **one PR**. Issues with the `claimed` label are already taken.
 
 | Issue | # | Task | Git skill |
 |---|---|---|---|

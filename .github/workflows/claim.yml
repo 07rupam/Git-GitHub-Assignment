@@ -27,6 +27,8 @@ jobs:
             const reply = (body) => github.rest.issues.createComment({ ...repo, issue_number: issue.number, body });
             const free = `https://github.com/${repo.owner}/${repo.repo}/issues?q=is%3Aopen+is%3Aissue+label%3Apart1+no%3Aassignee`;
             const lc = (s) => s.toLowerCase();
+            // Badge in the issue list so taken issues are easy to spot
+            const markClaimed = () => github.rest.issues.addLabels({ ...repo, issue_number: issue.number, labels: ['claimed'] });
 
             const m = (issue.body || '').match(/<!--\s*slot:\s*(s\d{3})\s+part:\s*([12])(?:\s+pair:\s*(\d+))?\s*-->/);
             if (!m) return reply(`❌ @${me} this issue cannot be claimed.`);
@@ -41,6 +43,7 @@ jobs:
               if (!myPart1.some(i => i.title.includes(`(${slot})`)))
                 return reply(`❌ @${me} Part 2 of slot ${slot} belongs to whoever claimed its Part 1. [Claim a free Part 1 issue](${free}) first.`);
               await github.rest.issues.addAssignees({ ...repo, issue_number: issue.number, assignees: [me] });
+              await markClaimed();
               return reply(`✅ Part 2 of slot ${slot} is yours, @${me}.`);
             }
 
@@ -55,5 +58,6 @@ jobs:
               await github.rest.issues.removeAssignees({ ...repo, issue_number: issue.number, assignees: [me] });
               return reply(`❌ @${me} someone claimed slot ${slot} at the same moment. [Pick another free Part 1 issue](${free}).`);
             }
+            await markClaimed();
             await reply(`✅ Slot ${slot} is yours, @${me}. Your files are named \`${slot}\`.` +
               (pair ? ` Your Part 2 is #${pair}: comment \`/claim\` there when you start it.` : ''));
