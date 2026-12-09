@@ -133,11 +133,3 @@ git commit -am "Add <you> to the class page"
 ```
 
 Part 2 is done: push `part-2` and open the PR. When it is merged, the [class page](https://xdarkphoneix.github.io/Git-GitHub-Assignment/) updates within a few minutes. Open [https://xdarkphoneix.github.io/Git-GitHub-Assignment/#r042](https://xdarkphoneix.github.io/Git-GitHub-Assignment/#r042) (with your 3 digits) to jump to your line.
-
-## If you are the repo owner
-
-You cannot fork your own repo. Skip the fork and use this repo as both `origin` and `upstream`, so every command above works:
-
-```bash
-git remote add upstream https://github.com/xDarkPhoneix/Git-GitHub-Assignment.git
-```
