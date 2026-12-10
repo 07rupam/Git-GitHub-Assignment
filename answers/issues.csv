@@ -1,6 +1,4 @@
 slot,part,issue
-s001,part2,10
-s001,part1,11
 s002,part2,12
 s002,part1,13
 s003,part2,14
@@ -379,3 +377,5 @@ s189,part2,386
 s189,part1,387
 s190,part2,388
 s190,part1,389
+s001,part2,398
+s001,part1,399
