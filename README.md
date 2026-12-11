@@ -14,6 +14,8 @@ Pick any [free Part 1 issue](https://github.com/xDarkPhoneix/Git-GitHub-Assignme
 
 **Start with [CONTRIBUTING.md](CONTRIBUTING.md).**
 
+**CI check failed on your PR?** See [check-failed.md](check-failed.md).
+
 **Live class page:** [xdarkphoneix.github.io/Git-GitHub-Assignment](https://xdarkphoneix.github.io/Git-GitHub-Assignment/). Your name shows up here when your Task 5 PR is merged.
 
 ## Rules
