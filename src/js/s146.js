@@ -4,7 +4,7 @@ function minInArray(nums) {
   for (const x of nums) {
     if (x < smallest) smallest = x;
   }
-  return 0;
+  return smallest;
 }
 
 module.exports = { minInArray };
