@@ -1,5 +1,1 @@
-<<<<<<< HEAD
-Hello, I am BROKEN!!! (edited)
-=======
-Hello, I am s015
->>>>>>> parent of e80b3ae ([revert-task] @s015 break greeting (revert this one))
+Hello, I am s015 (edited)
